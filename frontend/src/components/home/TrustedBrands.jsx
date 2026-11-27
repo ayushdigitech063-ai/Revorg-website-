@@ -1,0 +1,151 @@
+"use client";
+
+import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
+import { Quote } from "lucide-react";
+import Container from "@/components/common/Container";
+import { testimonials } from "@/data/testimonials";
+import {
+  GoogleLogo,
+  MicrosoftLogo,
+  TataLogo,
+  AmazonLogo,
+  InfosysLogo,
+  DeloitteLogo,
+  WiproLogo,
+  UberLogo,
+} from "@/components/common/BrandLogos";
+
+// All brand logos to cycle through 3 at a time
+const allBrands = [
+  { name: "Google", component: GoogleLogo },
+  { name: "Microsoft", component: MicrosoftLogo },
+  { name: "TATA", component: TataLogo },
+  { name: "Amazon", component: AmazonLogo },
+  { name: "Infosys", component: InfosysLogo },
+  { name: "Deloitte", component: DeloitteLogo },
+  { name: "Wipro", component: WiproLogo },
+  { name: "Uber", component: UberLogo },
+];
+
+export default function TrustedBrands() {
+  const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [brandStartIndex, setBrandStartIndex] = useState(0);
+  const isHovered = useRef(false);
+
+  // Auto-cycle through logos (showing 3 at a time) and reviews every 3.2 seconds
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (isHovered.current) return;
+      setActiveTestimonial((prev) => (prev + 1) % testimonials.length);
+      setBrandStartIndex((prev) => (prev + 1) % allBrands.length);
+    }, 3200);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  const current = testimonials[activeTestimonial] || testimonials[0];
+
+  // Get exactly 3 visible brands in a circular loop
+  const visibleBrands = [
+    allBrands[brandStartIndex % allBrands.length],
+    allBrands[(brandStartIndex + 1) % allBrands.length],
+    allBrands[(brandStartIndex + 2) % allBrands.length],
+  ];
+
+  return (
+    <section
+      className="w-full bg-[#0b351e] text-[#faf6ee] py-14 lg:py-18 border-y border-[#145a32] overflow-hidden"
+      onMouseEnter={() => {
+        isHovered.current = true;
+      }}
+      onMouseLeave={() => {
+        isHovered.current = false;
+      }}
+    >
+      <Container>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left: Heading & Intro - Explicit white/cream color to never disappear on dark green */}
+          <div className="lg:col-span-4 pr-0 lg:pr-4 flex flex-col justify-center">
+            <h3 className="text-3xl sm:text-4xl lg:text-[2.65rem] !text-[#faf6ee] leading-[1.15] tracking-tight font-serif font-semibold">
+              Trusted by <br />
+              Leading Brands
+            </h3>
+            <p className="mt-3 text-xs sm:text-sm text-white/80 max-w-sm font-sans leading-relaxed font-normal">
+              Building stronger relationships with meaningful gifts.
+            </p>
+          </div>
+
+          {/* Middle: Exactly 3 Logos in a clean horizontal row that smoothly auto-scroll / cycle */}
+          <div className="lg:col-span-4 py-4 border-y lg:border-y-0 lg:border-x border-white/15 lg:px-8">
+            <div className="grid grid-cols-3 gap-6 items-center justify-items-center transition-all duration-700">
+              {visibleBrands.map((brand) => {
+                const LogoComp = brand.component;
+                return (
+                  <div
+                    key={brand.name}
+                    className="text-white/85 hover:text-white transition-all duration-500 flex items-center justify-center h-10 w-full"
+                  >
+                    <LogoComp className="h-7 sm:h-8 w-auto max-w-[105px] object-contain" />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right: Review Card with Auto-Scrolling Reviews */}
+          <div className="lg:col-span-4 pl-0 lg:pl-2">
+            <div className="bg-[#145a32]/45 border border-white/20 rounded-2xl p-5 sm:p-6 backdrop-blur-md relative shadow-md flex flex-col justify-between transition-all duration-500 min-h-[175px]">
+              {/* Quote icon & text */}
+              <div>
+                <Quote className="w-5 h-5 text-[#c5b99f]/70 mb-2" />
+                <p className="text-xs sm:text-sm text-white/95 leading-relaxed italic font-sans min-h-[42px]">
+                  &ldquo;{current.quote}&rdquo;
+                </p>
+              </div>
+
+              {/* Reviewer details & dots */}
+              <div className="flex items-center justify-between pt-3 mt-2 border-t border-white/10">
+                <div className="flex items-center gap-3">
+                  <div className="relative w-8 h-8 rounded-full overflow-hidden border border-white/40 bg-[#faf6ee] shrink-0">
+                    <Image
+                      src={current.avatar}
+                      alt={current.author}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <div>
+                    <h5 className="text-xs sm:text-sm font-semibold text-white leading-tight">
+                      {current.author}
+                    </h5>
+                    <p className="text-[11px] text-white/60 mt-0.5">
+                      {current.company}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Auto-scroll pagination dots */}
+                <div className="flex items-center gap-1.5">
+                  {testimonials.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setActiveTestimonial(idx)}
+                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                        activeTestimonial === idx
+                          ? "w-4 bg-[#c5b99f]"
+                          : "w-1.5 bg-white/30 hover:bg-white/60"
+                      }`}
+                      aria-label={`Go to testimonial ${idx + 1}`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
