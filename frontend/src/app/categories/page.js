@@ -112,6 +112,7 @@ export default function CategoriesPage() {
                       <Image
                         src={cat.image || "/images/categories/gift-boxes-hd.png"}
                         alt={cat.title}
+                        title={cat.title}
                         fill
                         className="object-cover group-hover:scale-108 transition-transform duration-500"
                       />

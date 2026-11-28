@@ -47,6 +47,7 @@ export default function ProductCard({ product, onWishlistToggle, onQuoteClick })
           <Image
             src={product.image}
             alt={product.name}
+            title={product.name}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
             className="object-contain p-2 group-hover:scale-106 transition-transform duration-300"

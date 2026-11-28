@@ -13,6 +13,7 @@ export default function BrandLogo({ variant = "dark", className = "", imgClassNa
         <Image
           src={logoSrc}
           alt="REVORG – More Than Merchandise"
+          title="REVORG – More Than Merchandise"
           width={width}
           height={height}
           priority

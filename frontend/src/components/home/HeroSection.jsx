@@ -28,6 +28,7 @@ export default function HeroSection({ data, onWatchVideo, onExplore }) {
         <Image
           src={bannerImage}
           alt="REVORG Corporate Gifting Showcase"
+          title="REVORG Corporate Gifting Showcase"
           fill
           priority
           className="object-cover object-right lg:object-center"

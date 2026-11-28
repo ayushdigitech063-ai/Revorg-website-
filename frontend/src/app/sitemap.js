@@ -1,7 +1,7 @@
 import { initialCities } from "@/data/cities";
 
 export default async function sitemap() {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://revorg.com";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://revorg-website.vercel.app";
 
   // Static marketing routes
   const staticRoutes = [

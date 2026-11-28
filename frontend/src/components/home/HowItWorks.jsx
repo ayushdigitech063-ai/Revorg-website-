@@ -139,6 +139,7 @@ export default function HowItWorks({ data, onQuoteClick }) {
                 key={currentGift.src}
                 src={currentGift.src}
                 alt={currentGift.alt}
+                title={currentGift.alt}
                 fill
                 className="object-cover transition-all duration-700 group-hover:scale-108 animate-in fade-in"
               />

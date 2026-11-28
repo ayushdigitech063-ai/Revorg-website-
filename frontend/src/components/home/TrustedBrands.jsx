@@ -111,6 +111,7 @@ export default function TrustedBrands() {
                     <Image
                       src={current.avatar}
                       alt={current.author}
+                      title={current.author}
                       fill
                       className="object-cover"
                     />

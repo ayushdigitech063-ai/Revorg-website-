@@ -63,6 +63,7 @@ export default function CategoriesSection() {
                   <Image
                     src={cat.image}
                     alt={cat.title}
+                    title={cat.title}
                     fill
                     className="object-cover group-hover:scale-106 transition-transform duration-500"
                   />
