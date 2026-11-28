@@ -1,28 +1,23 @@
 import { initialCities } from "@/data/cities";
 import CityPageClient from "./CityPageClient";
 
-// Generate Static Params for SEO Prerendering
-export async function generateStaticParams() {
-  return initialCities.map((city) => ({
-    city: city.slug,
-  }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
-  const { city: citySlug } = await params;
+  const resolvedParams = await params;
+  const citySlug = resolvedParams?.city;
   let city = null;
 
   try {
-    // Attempt to fetch live dynamic city SEO metadata from backend API
     const res = await fetch(`http://localhost:5000/api/cities/${citySlug}`, {
-      next: { revalidate: 60 },
+      cache: "no-store",
     });
     if (res.ok) {
       const data = await res.json();
       city = data.data || data;
     }
   } catch (e) {
-    // Fallback if backend offline during build
+    // Fallback if backend offline during build or deploy
   }
 
   if (!city) {
@@ -74,12 +69,13 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function CityLandingPage({ params }) {
-  const { city: citySlug } = await params;
+  const resolvedParams = await params;
+  const citySlug = resolvedParams?.city;
   let liveCity = null;
 
   try {
     const res = await fetch(`http://localhost:5000/api/cities/${citySlug}`, {
-      next: { revalidate: 60 },
+      cache: "no-store",
     });
     if (res.ok) {
       const data = await res.json();
