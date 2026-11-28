@@ -55,7 +55,7 @@ app.use(express.urlencoded({ extended: true, limit: '16kb' }));
 app.use(cookieParser());
 
 // Health Check API
-app.get('/api/health', (req, res) => {
+app.get(['/health', '/api/health'], (req, res) => {
   res.status(200).json({
     status: 'online',
     timestamp: new Date().toISOString(),
@@ -64,18 +64,23 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Mount Routes
-app.use('/api/auth', authRoutes);
-app.use('/api/products', productRoutes);
-app.use('/api/categories', categoryRoutes);
-app.use('/api/enquiries', enquiryRoutes);
-app.use('/api/dashboard', dashboardRoutes);
-app.use('/api/upload', uploadRoutes);
-app.use('/api/cities', cityRoutes);
-app.use('/api/homepage', homepageRoutes);
-app.use('/api/our-story', ourStoryRoutes);
-app.use('/api/contact-info', contactInfoRoutes);
-app.use('/api', miscRoutes);
+// Mount Routes under both '/api' and '/' so requests work regardless of whether /api was included in NEXT_PUBLIC_API_BASE_URL
+const mountAllRoutes = (prefix) => {
+  app.use(`${prefix}/auth`, authRoutes);
+  app.use(`${prefix}/products`, productRoutes);
+  app.use(`${prefix}/categories`, categoryRoutes);
+  app.use(`${prefix}/enquiries`, enquiryRoutes);
+  app.use(`${prefix}/dashboard`, dashboardRoutes);
+  app.use(`${prefix}/upload`, uploadRoutes);
+  app.use(`${prefix}/cities`, cityRoutes);
+  app.use(`${prefix}/homepage`, homepageRoutes);
+  app.use(`${prefix}/our-story`, ourStoryRoutes);
+  app.use(`${prefix}/contact-info`, contactInfoRoutes);
+  app.use(prefix || '/', miscRoutes);
+};
+
+mountAllRoutes('/api');
+mountAllRoutes('');
 
 // Catch 404
 app.use((req, res, next) => {
