@@ -47,7 +47,7 @@ const enquirySchema = new mongoose.Schema(
     },
     message: {
       type: String,
-      required: true,
+      default: 'Corporate Gifting Quote Request',
     },
     status: {
       type: String,

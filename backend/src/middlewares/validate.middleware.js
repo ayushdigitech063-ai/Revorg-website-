@@ -9,8 +9,9 @@ const validate = (schema) => (req, res, next) => {
     });
     next();
   } catch (error) {
-    const errorDetails = error.errors ? error.errors.map((e) => ({
-      field: e.path.join('.'),
+    const issues = error.errors || error.issues;
+    const errorDetails = issues ? issues.map((e) => ({
+      field: Array.isArray(e.path) ? e.path.join('.') : e.path,
       message: e.message
     })) : error.message;
 
