@@ -47,12 +47,15 @@ export const enquiryService = {
       city: enquiryData.city || enquiryData.location || '',
       quantity: Number(enquiryData.quantity) || 50,
       budget: enquiryData.budget || 'Flexible',
-      message: enquiryData.message || 'Corporate Gifting Quote Request',
+      message: (enquiryData.message && enquiryData.message.trim().length >= 5) 
+        ? enquiryData.message.trim() 
+        : `Corporate Gifting Quote Request for ${enquiryData.product || 'Custom Hampers'}`,
       status: 'New',
       createdAt: new Date().toISOString(),
     };
 
     let saved = null;
+    let backendErrorMessage = null;
     try {
       const response = await apiFetch('/enquiries', {
         method: 'POST',
@@ -62,7 +65,12 @@ export const enquiryService = {
         saved = response.data;
       }
     } catch (error) {
-      console.warn('[enquiryService] Backend offline, storing locally:', error.message);
+      console.warn('[enquiryService] Backend submission failed:', error.message);
+      // If validation error (400), throw directly so user sees the exact reason!
+      if (error.status === 400 || error.data?.errors) {
+        throw error;
+      }
+      backendErrorMessage = error.message;
     }
 
     if (!saved) {

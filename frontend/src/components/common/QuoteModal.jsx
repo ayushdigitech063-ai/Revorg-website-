@@ -43,11 +43,22 @@ export default function QuoteModal({ isOpen, onClose, initialProduct = "", initi
   if (!isOpen) return null;
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    if (name === "phone") {
+      // Allow only numbers and limit to 10 digits
+      const digitsOnly = value.replace(/\D/g, "").slice(0, 10);
+      setFormData({ ...formData, phone: digitsOnly });
+      return;
+    }
+    setFormData({ ...formData, [name]: value });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!formData.phone || formData.phone.length !== 10) {
+      toast.error("Please enter a valid 10-digit mobile number");
+      return;
+    }
     setSubmitting(true);
     try {
       await enquiryService.submitEnquiry(formData);
@@ -190,7 +201,7 @@ export default function QuoteModal({ isOpen, onClose, initialProduct = "", initi
                 {/* Phone Number */}
                 <div>
                   <label className="block text-[11px] font-semibold text-[#17251b] mb-1">
-                    Contact / WhatsApp *
+                    Contact / WhatsApp * <span className="text-[#77766d] font-normal">(10 digits)</span>
                   </label>
                   <div className="relative flex items-center">
                     <Phone className="w-3.5 h-3.5 text-[#77766d] absolute left-3 pointer-events-none" />
@@ -198,9 +209,11 @@ export default function QuoteModal({ isOpen, onClose, initialProduct = "", initi
                       type="tel"
                       name="phone"
                       required
+                      maxLength={10}
+                      pattern="[0-9]{10}"
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="+91 98765 43210"
+                      placeholder="9876543210"
                       className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white border border-[#e4ddcf] text-[#17251b] placeholder-[#77766d]/60 focus:outline-none focus:border-[#0b351e] focus:ring-1 focus:ring-[#0b351e]"
                     />
                   </div>

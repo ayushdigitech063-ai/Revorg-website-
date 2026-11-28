@@ -8,6 +8,7 @@ import Container from "@/components/common/Container";
 import Button from "@/components/common/Button";
 import QuoteModal from "@/components/common/QuoteModal";
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle2, Building, MessageCircle } from "lucide-react";
+import { toast } from "react-hot-toast";
 import { enquiryService } from "@/services/enquiryService";
 import { contactInfoService } from "@/services/contactInfoService";
 
@@ -67,15 +68,31 @@ export default function ContactPage() {
   };
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    if (name === "phone") {
+      const digitsOnly = value.replace(/\D/g, "").slice(0, 10);
+      setFormData({ ...formData, phone: digitsOnly });
+      return;
+    }
+    setFormData({ ...formData, [name]: value });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!formData.phone || formData.phone.length !== 10) {
+      toast.error("Please enter a valid 10-digit mobile number");
+      return;
+    }
     setSubmitting(true);
-    await enquiryService.submitEnquiry(formData);
-    setSubmitting(false);
-    setSuccess(true);
+    try {
+      await enquiryService.submitEnquiry(formData);
+      setSubmitting(false);
+      setSuccess(true);
+      toast.success("Thank you! Your message has been dispatched.");
+    } catch (err) {
+      setSubmitting(false);
+      toast.error(err.message || "Failed to submit enquiry");
+    }
   };
 
   return (
@@ -235,14 +252,18 @@ export default function ContactPage() {
                           />
                         </div>
                         <div>
-                          <label className="block text-[11px] font-medium text-white/90 mb-1">Phone / WhatsApp *</label>
+                          <label className="block text-[11px] font-medium text-white/90 mb-1">
+                            Phone / WhatsApp * <span className="text-white/60 font-normal">(10 digits)</span>
+                          </label>
                           <input
                             type="tel"
                             name="phone"
                             required
+                            maxLength={10}
+                            pattern="[0-9]{10}"
                             value={formData.phone}
                             onChange={handleChange}
-                            placeholder="+91 98765 43210"
+                            placeholder="9876543210"
                             className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-white/15 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:border-white"
                           />
                         </div>

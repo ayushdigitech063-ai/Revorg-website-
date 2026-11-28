@@ -5,12 +5,14 @@ import Image from "next/image";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Container from "@/components/common/Container";
 import Button from "@/components/common/Button";
+import { toast } from "react-hot-toast";
 import { enquiryService } from "@/services/enquiryService";
 
 export default function QuoteSection({ data }) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
     company: "",
     quantity: "50-100",
     message: "",
@@ -29,15 +31,31 @@ export default function QuoteSection({ data }) {
       : ["Custom Logo Branding", "Bulk Pricing Tiers"];
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    if (name === "phone") {
+      const digitsOnly = value.replace(/\D/g, "").slice(0, 10);
+      setFormData({ ...formData, phone: digitsOnly });
+      return;
+    }
+    setFormData({ ...formData, [name]: value });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!formData.phone || formData.phone.length !== 10) {
+      toast.error("Please enter a valid 10-digit mobile number");
+      return;
+    }
     setSubmitting(true);
-    await enquiryService.submitEnquiry(formData);
-    setSubmitting(false);
-    setSuccess(true);
+    try {
+      await enquiryService.submitEnquiry(formData);
+      setSubmitting(false);
+      setSuccess(true);
+      toast.success("Quote request received! We will contact you soon.");
+    } catch (err) {
+      setSubmitting(false);
+      toast.error(err.message || "Failed to submit quote enquiry");
+    }
   };
 
   return (
@@ -123,6 +141,25 @@ export default function QuoteSection({ data }) {
                       className="w-full text-xs px-3 py-2 rounded-lg bg-white/15 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:border-white"
                     />
                   </div>
+                  <div>
+                    <label className="block text-[11px] font-medium text-white/90 mb-1">
+                      Phone / WhatsApp * <span className="text-white/60 font-normal">(10 digits)</span>
+                    </label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      required
+                      maxLength={10}
+                      pattern="[0-9]{10}"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="9876543210"
+                      className="w-full text-xs px-3 py-2 rounded-lg bg-white/15 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:border-white"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-[11px] font-medium text-white/90 mb-1">Estimated Quantity</label>
                     <select
