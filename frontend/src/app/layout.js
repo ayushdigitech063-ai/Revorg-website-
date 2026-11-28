@@ -76,10 +76,11 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: "@revorg",
+    creator: "@revorg",
     title: "REVORG – Premium Corporate Gifting Solutions",
     description: "Curated corporate gifts, employee welcome kits and branded merchandise delivered across India.",
     images: ["/images/hero/hero-banner-main.jpg"],
-    creator: "@revorg",
   },
   icons: {
     icon: [
@@ -100,7 +101,13 @@ const structuredData = {
       "@id": `${siteUrl}/#organization`,
       "name": "REVORG",
       "url": siteUrl,
-      "logo": `${siteUrl}/logos/revorg-logo-dark.png`,
+      "logo": {
+        "@type": "ImageObject",
+        "url": `${siteUrl}/logos/revorg-logo-dark.png`,
+        "width": 520,
+        "height": 150
+      },
+      "image": `${siteUrl}/logos/revorg-logo-dark.png`,
       "description": "Leading corporate gifting, employee onboarding kits and branded swag provider in India.",
       "contactPoint": [
         {
@@ -133,6 +140,44 @@ const structuredData = {
         },
         "query-input": "required name=search_term_string"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${siteUrl}/#faq`,
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can we customize products with our company logo and brand colors?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, absolutely! Every item from Welcome Kits to Executive Merchandise can be personalized with your official logo via laser engraving, UV printing, embroidery, embossing, or debossing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the minimum order quantity (MOQ) for corporate gifts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our standard minimum order quantity starts as low as 25 to 50 units depending on the product tier, with tiered bulk discounts for orders of 100+ and 500+ units."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you deliver to multiple employee addresses across India?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, we handle seamless pan-India direct-to-doorstep dispatch for remote employee onboarding, festive gifting, and client celebrations with real-time tracking."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the typical turnaround time for custom branded hampers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standard customized hampers typically dispatch within 5–7 business days following digital mock-up and sample approval. Express delivery options are also available."
+          }
+        }
+      ]
     }
   ]
 };
