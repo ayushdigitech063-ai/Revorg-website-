@@ -54,7 +54,7 @@ export default function WhyChooseUs({ data, onLearnMore }) {
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Column: Heading, Subtitle & Learn More Button */}
-          <div className="lg:col-span-4 flex flex-col items-start pr-0 lg:pr-4">
+          <div className="lg:col-span-4 flex flex-col items-center lg:items-start text-center lg:text-left pr-0 lg:pr-4">
             <h2 className="text-3xl sm:text-4xl lg:text-[3rem] text-[#0b351e] leading-[1.12] mb-4 whitespace-pre-line">
               {heading}
             </h2>
