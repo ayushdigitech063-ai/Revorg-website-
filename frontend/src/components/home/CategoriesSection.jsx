@@ -41,8 +41,8 @@ export default function CategoriesSection() {
           {/* Small gift emblem centered with flanking lines */}
           <div className="flex items-center justify-center gap-3 mt-4">
             <div className="h-[1px] w-16 bg-[#0b351e]/25" />
-            <div className="text-[#0b351e]">
-              <Gift className="w-4 h-4 stroke-[1.5]" />
+            <div className="w-8 h-8 rounded-lg bg-white border border-[#e4ddcf] shadow-xs flex items-center justify-center text-[#0b351e]">
+              <Gift className="w-4 h-4 stroke-[1.75]" />
             </div>
             <div className="h-[1px] w-16 bg-[#0b351e]/25" />
           </div>

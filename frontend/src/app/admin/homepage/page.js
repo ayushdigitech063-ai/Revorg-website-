@@ -35,6 +35,7 @@ function HomepageCustomizerContent() {
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [uploadingImage, setUploadingImage] = useState(false);
+  const [uploadingSlideIndex, setUploadingSlideIndex] = useState(null);
   const [uploadingVideo, setUploadingVideo] = useState(false);
 
   const [content, setContent] = useState({
@@ -123,6 +124,39 @@ function HomepageCustomizerContent() {
       toast.error(`Upload failed: ${err.message || "Could not upload image"}`);
     } finally {
       setUploadingImage(false);
+    }
+  };
+
+  const handleSlideImageUpload = async (e, index) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingSlideIndex(index);
+    setErrorMessage("");
+    try {
+      const res = await uploadService.uploadImage(file);
+      if (res?.url) {
+        setContent((prev) => {
+          const currentSlides = [...(prev.hero?.slideImages || [
+            "/images/hero/hero-slide-2.jpg",
+            "/images/hero/hero-slide-3.jpg",
+            "/images/hero/hero-slide-4.jpg",
+          ])];
+          currentSlides[index] = res.url;
+          return {
+            ...prev,
+            hero: {
+              ...prev.hero,
+              slideImages: currentSlides,
+            },
+          };
+        });
+        toast.success(`Slide ${index + 2} image uploaded to Cloudinary!`);
+      }
+    } catch (err) {
+      console.error("Slide upload error:", err);
+      toast.error(`Slide upload failed: ${err.message || "Could not upload image"}`);
+    } finally {
+      setUploadingSlideIndex(null);
     }
   };
 
@@ -492,7 +526,7 @@ function HomepageCustomizerContent() {
 
                   <div className="md:col-span-2">
                     <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                      Hero Banner Image (Cloudinary Upload / URL)
+                      Main Hero Banner Image (Slide 1)
                     </label>
                     <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
                       {/* Image Preview Box */}
@@ -547,11 +581,196 @@ function HomepageCustomizerContent() {
                           </label>
                         </div>
                         <p className="text-[11px] text-stone-500">
-                          Recommended: 1920x1080px JPG/PNG/WebP. Click <strong>Upload</strong> to choose directly from your computer (auto uploads to Cloudinary).
+                          Primary banner image (Slide 1). Click <strong>Upload</strong> to upload directly to Cloudinary.
                         </p>
                       </div>
                     </div>
                   </div>
+
+                  {/* Additional Slides Customization (Slide 2, Slide 3, Slide 4) */}
+                  {[0, 1, 2].map((idx) => {
+                    const slideNumber = idx + 2;
+                    const slidesList = content.hero?.slides || [];
+                    const slideData = slidesList[idx + 1] || {};
+                    const slideImagesList = content.hero?.slideImages || [
+                      "/images/hero/hero-slide-2.jpg",
+                      "/images/hero/hero-slide-3.jpg",
+                      "/images/hero/hero-slide-4.jpg",
+                    ];
+                    const currentImg = slideData.image || slideImagesList[idx] || "";
+
+                    const updateSlideField = (field, val) => {
+                      const updatedSlides = [...slidesList];
+                      // Ensure slots 0, 1, 2, 3 exist
+                      while (updatedSlides.length < 4) {
+                        updatedSlides.push({});
+                      }
+                      // Slide 0 syncs with main hero
+                      updatedSlides[0] = {
+                        badge: content.hero?.badge || "Corporate Gifting Solutions",
+                        titleLine1: content.hero?.titleLine1 || "Gifts That Make",
+                        titleLine2: content.hero?.titleLine2 || "Your Brand",
+                        titleHighlight: content.hero?.titleHighlight || "Unforgettable.",
+                        description: content.hero?.description || "",
+                        image: content.hero?.bannerImage || "/images/hero/hero-banner-main.jpg",
+                      };
+                      updatedSlides[idx + 1] = {
+                        ...updatedSlides[idx + 1],
+                        [field]: val,
+                      };
+
+                      const updatedSlideImages = [...slideImagesList];
+                      if (field === "image") {
+                        updatedSlideImages[idx] = val;
+                      }
+
+                      setContent({
+                        ...content,
+                        hero: {
+                          ...content.hero,
+                          slides: updatedSlides,
+                          slideImages: updatedSlideImages,
+                        },
+                      });
+                    };
+
+                    return (
+                      <div key={idx} className="md:col-span-2 pt-6 border-t-2 border-stone-100 space-y-4">
+                        <div className="flex items-center justify-between">
+                          <h4 className="text-sm font-bold text-[#103B25] flex items-center gap-2">
+                            <span className="w-6 h-6 rounded-full bg-[#103B25]/10 text-[#103B25] inline-flex items-center justify-center text-xs font-bold">
+                              {slideNumber}
+                            </span>
+                            Slide {slideNumber} Custom Content & Banner
+                          </h4>
+                          <span className="text-[11px] text-stone-500 font-medium">Carousel Slide {slideNumber} of 4</span>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-stone-50/70 p-4 rounded-2xl border border-stone-200/80">
+                          <div>
+                            <label className="block text-xs font-semibold text-stone-700 mb-1">
+                              Slide {slideNumber} Badge
+                            </label>
+                            <input
+                              type="text"
+                              value={slideData.badge || ""}
+                              onChange={(e) => updateSlideField("badge", e.target.value)}
+                              placeholder={`e.g. ${idx === 0 ? "Curated Welcome Kits" : idx === 1 ? "Premium Combos & Tech" : "Festive & Celebration Hampers"}`}
+                              className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white focus:outline-none focus:border-[#103B25]"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-semibold text-stone-700 mb-1">
+                              Slide {slideNumber} Highlight Word (Italic)
+                            </label>
+                            <input
+                              type="text"
+                              value={slideData.titleHighlight || ""}
+                              onChange={(e) => updateSlideField("titleHighlight", e.target.value)}
+                              placeholder="e.g. Swag Kits."
+                              className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white focus:outline-none focus:border-[#103B25]"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-semibold text-stone-700 mb-1">
+                              Slide {slideNumber} Title Line 1
+                            </label>
+                            <input
+                              type="text"
+                              value={slideData.titleLine1 || ""}
+                              onChange={(e) => updateSlideField("titleLine1", e.target.value)}
+                              placeholder="e.g. Welcome New Talent"
+                              className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white focus:outline-none focus:border-[#103B25]"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-semibold text-stone-700 mb-1">
+                              Slide {slideNumber} Title Line 2
+                            </label>
+                            <input
+                              type="text"
+                              value={slideData.titleLine2 || ""}
+                              onChange={(e) => updateSlideField("titleLine2", e.target.value)}
+                              placeholder="e.g. With Premium"
+                              className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white focus:outline-none focus:border-[#103B25]"
+                            />
+                          </div>
+
+                          <div className="md:col-span-2">
+                            <label className="block text-xs font-semibold text-stone-700 mb-1">
+                              Slide {slideNumber} Description Paragraph
+                            </label>
+                            <textarea
+                              rows={2}
+                              value={slideData.description || ""}
+                              onChange={(e) => updateSlideField("description", e.target.value)}
+                              placeholder="Brief description matching this slide's products and messaging..."
+                              className="w-full text-xs p-3 rounded-xl border border-stone-200 bg-white focus:outline-none focus:border-[#103B25]"
+                            />
+                          </div>
+
+                          {/* Image Box */}
+                          <div className="md:col-span-2">
+                            <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+                              Slide {slideNumber} Background Image
+                            </label>
+                            <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+                              <div className="relative w-28 h-20 rounded-xl overflow-hidden bg-stone-100 border border-stone-200 shrink-0 flex items-center justify-center">
+                                {currentImg ? (
+                                  <img
+                                    src={currentImg}
+                                    alt={`Hero Slide ${slideNumber}`}
+                                    className="w-full h-full object-cover"
+                                  />
+                                ) : (
+                                  <ImageIcon className="w-6 h-6 text-stone-400" />
+                                )}
+                              </div>
+
+                              <div className="flex-1 w-full space-y-2">
+                                <div className="flex gap-2">
+                                  <input
+                                    type="text"
+                                    value={currentImg}
+                                    onChange={(e) => updateSlideField("image", e.target.value)}
+                                    placeholder={`Enter image URL or upload for Slide ${slideNumber}`}
+                                    className="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white focus:outline-none focus:border-[#103B25]"
+                                  />
+
+                                  <label className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#103B25] text-white hover:bg-[#0c2f1d] text-xs font-semibold cursor-pointer shrink-0 transition-colors">
+                                    {uploadingSlideIndex === idx ? (
+                                      <>
+                                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                                        <span>Uploading...</span>
+                                      </>
+                                    ) : (
+                                      <>
+                                        <Upload className="w-3.5 h-3.5" />
+                                        <span>Upload</span>
+                                      </>
+                                    )}
+                                    <input
+                                      type="file"
+                                      accept="image/*"
+                                      disabled={uploadingSlideIndex === idx}
+                                      onChange={(e) => handleSlideImageUpload(e, idx)}
+                                      className="hidden"
+                                    />
+                                  </label>
+                                </div>
+                                <p className="text-[11px] text-stone-500">
+                                  Upload image for Slide {slideNumber} directly to Cloudinary or paste external URL.
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             )}

@@ -1,10 +1,15 @@
 import { apiFetch } from "./apiClient";
 
 export const homepageService = {
-  // Public endpoint
+  // Public endpoint with graceful fallback
   async getPublicContent() {
-    const res = await apiFetch("/homepage/public");
-    return res?.data;
+    try {
+      const res = await apiFetch("/homepage/public");
+      return res?.data;
+    } catch (err) {
+      // Return null quietly without breaking console or throwing TypeError
+      return null;
+    }
   },
 
   // Admin endpoints

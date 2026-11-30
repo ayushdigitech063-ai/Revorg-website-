@@ -67,10 +67,10 @@ export const metadata = {
     description: "Discover handcrafted corporate gifts, employee welcome boxes, and custom branded merchandise delivered seamlessly across India.",
     images: [
       {
-        url: "/images/hero/hero-banner-main.jpg",
+        url: "/images/og-revorg.png",
         width: 1200,
         height: 630,
-        alt: "REVORG Corporate Gifting Showcase",
+        alt: "REVORG – Premium Corporate Gifting Solutions",
       },
     ],
   },
@@ -80,7 +80,7 @@ export const metadata = {
     creator: "@revorg",
     title: "REVORG – Premium Corporate Gifting Solutions",
     description: "Curated corporate gifts, employee welcome kits and branded merchandise delivered across India.",
-    images: ["/images/hero/hero-banner-main.jpg"],
+    images: ["/images/og-revorg.png"],
   },
   icons: {
     icon: [

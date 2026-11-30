@@ -55,6 +55,10 @@ export const navigationLinks = [
     href: "/our-story",
   },
   {
+    name: "Blog",
+    href: "/blog",
+  },
+  {
     name: "Contact",
     href: "/contact",
   },
