@@ -320,24 +320,6 @@ function HomepageCustomizerContent() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <div className="md:col-span-2">
-                    <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                      Eyebrow Badge Text
-                    </label>
-                    <input
-                      type="text"
-                      value={content.hero?.badge || ""}
-                      onChange={(e) =>
-                        setContent({
-                          ...content,
-                          hero: { ...content.hero, badge: e.target.value },
-                        })
-                      }
-                      placeholder="e.g. Corporate Gifting Solutions"
-                      className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-[#103B25]"
-                    />
-                  </div>
-
                   <div>
                     <label className="block text-xs font-semibold text-stone-700 mb-1.5">
                       Headline Line 1
@@ -376,7 +358,7 @@ function HomepageCustomizerContent() {
 
                   <div className="md:col-span-2">
                     <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                      Highlighted Word / Italics Ending
+                      Highlighted Word / Italics Ending (Line 2 Highlight)
                     </label>
                     <input
                       type="text"
@@ -397,7 +379,7 @@ function HomepageCustomizerContent() {
                       Hero Description Paragraph
                     </label>
                     <textarea
-                      rows={3}
+                      rows={2}
                       value={content.hero?.description || ""}
                       onChange={(e) =>
                         setContent({
@@ -411,7 +393,7 @@ function HomepageCustomizerContent() {
 
                   <div>
                     <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                      Primary Button Text
+                      Button Text
                     </label>
                     <input
                       type="text"
@@ -428,7 +410,7 @@ function HomepageCustomizerContent() {
 
                   <div>
                     <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                      Primary Button Target Anchor/URL
+                      Button Target URL / Section
                     </label>
                     <input
                       type="text"
@@ -443,30 +425,19 @@ function HomepageCustomizerContent() {
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                      Secondary Button Text (Video Modal)
-                    </label>
-                    <input
-                      type="text"
-                      value={content.hero?.videoBtnText || ""}
-                      onChange={(e) =>
-                        setContent({
-                          ...content,
-                          hero: { ...content.hero, videoBtnText: e.target.value },
-                        })
-                      }
-                      className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-[#103B25]"
-                    />
-                  </div>
+                  {/* Primary Hero Background Video or Image */}
+                  <div className="md:col-span-2 space-y-4 pt-4 border-t border-stone-200">
+                    <div>
+                      <h4 className="text-sm font-bold text-[#103B25]">
+                        Background Video (Priority)
+                      </h4>
+                      <p className="text-xs text-stone-500">
+                        Upload or paste your brand video URL. Jab video uploaded hoga, hero background mein <strong>autoplay looping video</strong> chalegi.
+                      </p>
+                    </div>
 
-                  <div className="md:col-span-2">
-                    <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                      Watch Video File (Cloudinary Video Upload / MP4 / YouTube URL)
-                    </label>
                     <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-                      {/* Video Preview Box */}
-                      <div className="relative w-28 h-20 rounded-xl overflow-hidden bg-stone-100 border border-stone-200 shrink-0 flex items-center justify-center">
+                      <div className="relative w-32 h-20 rounded-xl overflow-hidden bg-stone-100 border border-stone-200 shrink-0 flex items-center justify-center">
                         {content.hero?.videoUrl ? (
                           <video
                             src={content.hero.videoUrl}
@@ -479,7 +450,6 @@ function HomepageCustomizerContent() {
                         )}
                       </div>
 
-                      {/* Video URL input and upload button */}
                       <div className="flex-1 w-full space-y-2">
                         <div className="flex gap-2">
                           <input
@@ -491,11 +461,10 @@ function HomepageCustomizerContent() {
                                 hero: { ...content.hero, videoUrl: e.target.value },
                               })
                             }
-                            placeholder="Enter video URL or upload MP4/WebM video"
+                            placeholder="Enter video URL or upload MP4/WebM"
                             className="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-[#103B25]"
                           />
 
-                          {/* Video file input trigger */}
                           <label className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#103B25] text-white hover:bg-[#0c2f1d] text-xs font-semibold cursor-pointer shrink-0 transition-colors">
                             {uploadingVideo ? (
                               <>
@@ -517,20 +486,17 @@ function HomepageCustomizerContent() {
                             />
                           </label>
                         </div>
-                        <p className="text-[11px] text-stone-500">
-                          Directly upload MP4/WebM videos (up to 50MB) to Cloudinary or paste any video/embed link.
-                        </p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="md:col-span-2">
-                    <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                      Main Hero Banner Image (Slide 1)
+                  {/* Fallback Banner Image */}
+                  <div className="md:col-span-2 space-y-2 pt-4 border-t border-stone-100">
+                    <label className="block text-xs font-semibold text-stone-700">
+                      Fallback Hero Banner Image (Agar video na chal raha ho)
                     </label>
                     <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-                      {/* Image Preview Box */}
-                      <div className="relative w-28 h-20 rounded-xl overflow-hidden bg-stone-100 border border-stone-200 shrink-0 flex items-center justify-center">
+                      <div className="relative w-32 h-20 rounded-xl overflow-hidden bg-stone-100 border border-stone-200 shrink-0 flex items-center justify-center">
                         {content.hero?.bannerImage ? (
                           <img
                             src={content.hero.bannerImage}
@@ -542,7 +508,6 @@ function HomepageCustomizerContent() {
                         )}
                       </div>
 
-                      {/* URL input and upload button */}
                       <div className="flex-1 w-full space-y-2">
                         <div className="flex gap-2">
                           <input
@@ -554,11 +519,10 @@ function HomepageCustomizerContent() {
                                 hero: { ...content.hero, bannerImage: e.target.value },
                               })
                             }
-                            placeholder="Enter image URL or upload from device"
+                            placeholder="Enter image URL or upload image"
                             className="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-[#103B25]"
                           />
 
-                          {/* File input trigger */}
                           <label className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#103B25] text-white hover:bg-[#0c2f1d] text-xs font-semibold cursor-pointer shrink-0 transition-colors">
                             {uploadingImage ? (
                               <>
@@ -580,197 +544,9 @@ function HomepageCustomizerContent() {
                             />
                           </label>
                         </div>
-                        <p className="text-[11px] text-stone-500">
-                          Primary banner image (Slide 1). Click <strong>Upload</strong> to upload directly to Cloudinary.
-                        </p>
                       </div>
                     </div>
                   </div>
-
-                  {/* Additional Slides Customization (Slide 2, Slide 3, Slide 4) */}
-                  {[0, 1, 2].map((idx) => {
-                    const slideNumber = idx + 2;
-                    const slidesList = content.hero?.slides || [];
-                    const slideData = slidesList[idx + 1] || {};
-                    const slideImagesList = content.hero?.slideImages || [
-                      "/images/hero/hero-slide-2.jpg",
-                      "/images/hero/hero-slide-3.jpg",
-                      "/images/hero/hero-slide-4.jpg",
-                    ];
-                    const currentImg = slideData.image || slideImagesList[idx] || "";
-
-                    const updateSlideField = (field, val) => {
-                      const updatedSlides = [...slidesList];
-                      // Ensure slots 0, 1, 2, 3 exist
-                      while (updatedSlides.length < 4) {
-                        updatedSlides.push({});
-                      }
-                      // Slide 0 syncs with main hero
-                      updatedSlides[0] = {
-                        badge: content.hero?.badge || "Corporate Gifting Solutions",
-                        titleLine1: content.hero?.titleLine1 || "Gifts That Make",
-                        titleLine2: content.hero?.titleLine2 || "Your Brand",
-                        titleHighlight: content.hero?.titleHighlight || "Unforgettable.",
-                        description: content.hero?.description || "",
-                        image: content.hero?.bannerImage || "/images/hero/hero-banner-main.jpg",
-                      };
-                      updatedSlides[idx + 1] = {
-                        ...updatedSlides[idx + 1],
-                        [field]: val,
-                      };
-
-                      const updatedSlideImages = [...slideImagesList];
-                      if (field === "image") {
-                        updatedSlideImages[idx] = val;
-                      }
-
-                      setContent({
-                        ...content,
-                        hero: {
-                          ...content.hero,
-                          slides: updatedSlides,
-                          slideImages: updatedSlideImages,
-                        },
-                      });
-                    };
-
-                    return (
-                      <div key={idx} className="md:col-span-2 pt-6 border-t-2 border-stone-100 space-y-4">
-                        <div className="flex items-center justify-between">
-                          <h4 className="text-sm font-bold text-[#103B25] flex items-center gap-2">
-                            <span className="w-6 h-6 rounded-full bg-[#103B25]/10 text-[#103B25] inline-flex items-center justify-center text-xs font-bold">
-                              {slideNumber}
-                            </span>
-                            Slide {slideNumber} Custom Content & Banner
-                          </h4>
-                          <span className="text-[11px] text-stone-500 font-medium">Carousel Slide {slideNumber} of 4</span>
-                        </div>
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-stone-50/70 p-4 rounded-2xl border border-stone-200/80">
-                          <div>
-                            <label className="block text-xs font-semibold text-stone-700 mb-1">
-                              Slide {slideNumber} Badge
-                            </label>
-                            <input
-                              type="text"
-                              value={slideData.badge || ""}
-                              onChange={(e) => updateSlideField("badge", e.target.value)}
-                              placeholder={`e.g. ${idx === 0 ? "Curated Welcome Kits" : idx === 1 ? "Premium Combos & Tech" : "Festive & Celebration Hampers"}`}
-                              className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white focus:outline-none focus:border-[#103B25]"
-                            />
-                          </div>
-
-                          <div>
-                            <label className="block text-xs font-semibold text-stone-700 mb-1">
-                              Slide {slideNumber} Highlight Word (Italic)
-                            </label>
-                            <input
-                              type="text"
-                              value={slideData.titleHighlight || ""}
-                              onChange={(e) => updateSlideField("titleHighlight", e.target.value)}
-                              placeholder="e.g. Swag Kits."
-                              className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white focus:outline-none focus:border-[#103B25]"
-                            />
-                          </div>
-
-                          <div>
-                            <label className="block text-xs font-semibold text-stone-700 mb-1">
-                              Slide {slideNumber} Title Line 1
-                            </label>
-                            <input
-                              type="text"
-                              value={slideData.titleLine1 || ""}
-                              onChange={(e) => updateSlideField("titleLine1", e.target.value)}
-                              placeholder="e.g. Welcome New Talent"
-                              className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white focus:outline-none focus:border-[#103B25]"
-                            />
-                          </div>
-
-                          <div>
-                            <label className="block text-xs font-semibold text-stone-700 mb-1">
-                              Slide {slideNumber} Title Line 2
-                            </label>
-                            <input
-                              type="text"
-                              value={slideData.titleLine2 || ""}
-                              onChange={(e) => updateSlideField("titleLine2", e.target.value)}
-                              placeholder="e.g. With Premium"
-                              className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white focus:outline-none focus:border-[#103B25]"
-                            />
-                          </div>
-
-                          <div className="md:col-span-2">
-                            <label className="block text-xs font-semibold text-stone-700 mb-1">
-                              Slide {slideNumber} Description Paragraph
-                            </label>
-                            <textarea
-                              rows={2}
-                              value={slideData.description || ""}
-                              onChange={(e) => updateSlideField("description", e.target.value)}
-                              placeholder="Brief description matching this slide's products and messaging..."
-                              className="w-full text-xs p-3 rounded-xl border border-stone-200 bg-white focus:outline-none focus:border-[#103B25]"
-                            />
-                          </div>
-
-                          {/* Image Box */}
-                          <div className="md:col-span-2">
-                            <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                              Slide {slideNumber} Background Image
-                            </label>
-                            <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-                              <div className="relative w-28 h-20 rounded-xl overflow-hidden bg-stone-100 border border-stone-200 shrink-0 flex items-center justify-center">
-                                {currentImg ? (
-                                  <img
-                                    src={currentImg}
-                                    alt={`Hero Slide ${slideNumber}`}
-                                    className="w-full h-full object-cover"
-                                  />
-                                ) : (
-                                  <ImageIcon className="w-6 h-6 text-stone-400" />
-                                )}
-                              </div>
-
-                              <div className="flex-1 w-full space-y-2">
-                                <div className="flex gap-2">
-                                  <input
-                                    type="text"
-                                    value={currentImg}
-                                    onChange={(e) => updateSlideField("image", e.target.value)}
-                                    placeholder={`Enter image URL or upload for Slide ${slideNumber}`}
-                                    className="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white focus:outline-none focus:border-[#103B25]"
-                                  />
-
-                                  <label className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#103B25] text-white hover:bg-[#0c2f1d] text-xs font-semibold cursor-pointer shrink-0 transition-colors">
-                                    {uploadingSlideIndex === idx ? (
-                                      <>
-                                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                                        <span>Uploading...</span>
-                                      </>
-                                    ) : (
-                                      <>
-                                        <Upload className="w-3.5 h-3.5" />
-                                        <span>Upload</span>
-                                      </>
-                                    )}
-                                    <input
-                                      type="file"
-                                      accept="image/*"
-                                      disabled={uploadingSlideIndex === idx}
-                                      onChange={(e) => handleSlideImageUpload(e, idx)}
-                                      className="hidden"
-                                    />
-                                  </label>
-                                </div>
-                                <p className="text-[11px] text-stone-500">
-                                  Upload image for Slide {slideNumber} directly to Cloudinary or paste external URL.
-                                </p>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
                 </div>
               </div>
             )}
