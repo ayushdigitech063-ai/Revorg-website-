@@ -20,6 +20,7 @@ import {
   Tag,
 } from "lucide-react";
 import { toast } from "react-hot-toast";
+import AdminLayout from "@/components/admin/AdminLayout";
 import BlogEditor from "@/components/admin/BlogEditor";
 import { blogService } from "@/services/blogService";
 import { uploadService } from "@/services/uploadService";
@@ -160,7 +161,8 @@ export default function AdminBlogsPage() {
   );
 
   return (
-    <div className="space-y-6">
+    <AdminLayout title="Blogs & Editorial" breadcrumbs={["Admin", "Blogs"]}>
+      <div className="space-y-6">
       {/* Header Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-stone-200 shadow-xs">
         <div>
@@ -486,6 +488,7 @@ export default function AdminBlogsPage() {
           </div>
         </div>
       )}
-    </div>
+      </div>
+    </AdminLayout>
   );
 }
