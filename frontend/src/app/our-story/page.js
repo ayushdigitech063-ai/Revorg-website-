@@ -356,9 +356,9 @@ export default function OurStoryPage() {
         {/* 4. Founder Profile & Vision */}
         <section className="py-18 sm:py-22 bg-[#faf6ee] border-b border-[#e7e0d3]">
           <Container>
-            <div className="max-w-5xl mx-auto bg-white rounded-3xl border border-[#e4ddcf] shadow-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
-              {/* Left Column: Founder Image with Prestige Framing */}
-              <div className="lg:col-span-5 relative h-80 sm:h-96 lg:h-[460px] w-full bg-[#0b351e]/5">
+            <div className="max-w-5xl mx-auto bg-white rounded-3xl border border-[#e4ddcf] shadow-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              {/* Left Column: Founder Image with Full-Height Dynamic Framing */}
+              <div className="lg:col-span-5 relative min-h-[360px] sm:min-h-[440px] lg:min-h-full w-full bg-[#0b351e]/5">
                 <Image
                   src={founder.image || "/images/team/founder.jpg"}
                   alt={`${founder.name} - ${founder.designation}`}
@@ -373,26 +373,28 @@ export default function OurStoryPage() {
               </div>
 
               {/* Right Column: Founder Story, Vision & Contact */}
-              <div className="lg:col-span-7 p-8 sm:p-10 lg:p-12 space-y-5">
-                <div className="flex items-center gap-2 text-[#c5b99f]">
-                  <Quote className="w-6 h-6 rotate-180" />
-                  <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#0b351e] font-sans">
-                    {founder.tag}
-                  </span>
-                </div>
+              <div className="lg:col-span-7 p-8 sm:p-10 lg:p-12 space-y-5 flex flex-col justify-between">
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2 text-[#c5b99f]">
+                    <Quote className="w-6 h-6 rotate-180" />
+                    <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#0b351e] font-sans">
+                      {founder.tag}
+                    </span>
+                  </div>
 
-                <h3 className="text-2xl sm:text-3xl font-serif text-[#0b351e] leading-snug">
-                  {founder.quote}
-                </h3>
+                  <h3 className="text-2xl sm:text-3xl font-serif text-[#0b351e] leading-snug">
+                    {founder.quote}
+                  </h3>
 
-                <div className="space-y-3 text-xs sm:text-sm text-[#77766d] leading-relaxed font-sans">
-                  {founder.bioParagraphs && founder.bioParagraphs.map((bio, idx) => (
-                    <p key={idx}>{bio}</p>
-                  ))}
+                  <div className="space-y-3 text-xs sm:text-sm text-[#77766d] leading-relaxed font-sans">
+                    {founder.bioParagraphs && founder.bioParagraphs.map((bio, idx) => (
+                      <p key={idx}>{bio}</p>
+                    ))}
+                  </div>
                 </div>
 
                 {/* Founder Details Footer */}
-                <div className="pt-6 border-t border-[#e4ddcf] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="pt-6 border-t border-[#e4ddcf] flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-auto">
                   <div>
                     <h4 className="text-lg font-serif text-[#0b351e] font-bold">
                       {founder.name}
