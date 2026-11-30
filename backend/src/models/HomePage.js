@@ -20,6 +20,31 @@ const homePageSchema = new mongoose.Schema(
         type: String,
         default: '/images/hero/hero-banner-main.jpg',
       },
+      slideImages: {
+        type: [String],
+        default: [
+          '/images/hero/hero-slide-2.jpg',
+          '/images/hero/hero-slide-3.jpg',
+          '/images/hero/hero-slide-4.jpg',
+        ],
+      },
+      slides: [
+        {
+          badge: { type: String, default: 'Corporate Gifting Solutions' },
+          titleLine1: { type: String, default: 'Gifts That Make' },
+          titleLine2: { type: String, default: 'Your Brand' },
+          titleHighlight: { type: String, default: 'Unforgettable.' },
+          description: {
+            type: String,
+            default:
+              'Thoughtfully curated corporate gifts, employee welcome kits and branded merchandise that bring people and brands closer.',
+          },
+          image: {
+            type: String,
+            default: '/images/hero/hero-banner-main.jpg',
+          },
+        },
+      ],
     },
     whyChooseUs: {
       heading: { type: String, default: 'Why Choose \nREVORG?' },

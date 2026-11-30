@@ -29,7 +29,14 @@ const updateHomePage = asyncHandler(async (req, res) => {
     content = await HomePage.create(updateData);
   } else {
     // Merge updates cleanly
-    if (updateData.hero) content.hero = { ...content.hero.toObject(), ...updateData.hero };
+    if (updateData.hero) {
+      content.hero = {
+        ...content.hero.toObject(),
+        ...updateData.hero,
+        slides: updateData.hero.slides || content.hero.slides,
+        slideImages: updateData.hero.slideImages || content.hero.slideImages,
+      };
+    }
     if (updateData.whyChooseUs) {
       content.whyChooseUs = {
         ...content.whyChooseUs.toObject(),

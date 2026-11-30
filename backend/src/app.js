@@ -18,6 +18,7 @@ const miscRoutes = require('./routes/misc.routes');
 const homepageRoutes = require('./routes/homepage.routes');
 const ourStoryRoutes = require('./routes/ourstory.routes');
 const contactInfoRoutes = require('./routes/contactinfo.routes');
+const blogRoutes = require('./routes/blog.routes');
 
 const app = express();
 
@@ -76,6 +77,7 @@ const mountAllRoutes = (prefix) => {
   app.use(`${prefix}/homepage`, homepageRoutes);
   app.use(`${prefix}/our-story`, ourStoryRoutes);
   app.use(`${prefix}/contact-info`, contactInfoRoutes);
+  app.use(`${prefix}/blogs`, blogRoutes);
   app.use(prefix || '/', miscRoutes);
 };
 
