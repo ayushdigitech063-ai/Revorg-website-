@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect, Suspense } from "react";
+import { useState, useMemo, useEffect, useRef, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -42,6 +42,9 @@ function ProductsPageContent() {
   const [sortBy, setSortBy] = useState("popular");
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [selectedProductForQuote, setSelectedProductForQuote] = useState(null);
+
+  // Category scroll container ref
+  const categoryScrollRef = useRef(null);
 
   // Fetch live products and categories from MongoDB Atlas
   useEffect(() => {
@@ -213,14 +216,39 @@ function ProductsPageContent() {
             </div>
 
             {/* Horizontal Scrollable Row on Mobile, Grid on Larger Screens */}
-            <div className="flex md:grid md:grid-cols-7 gap-3 sm:gap-4 overflow-x-auto no-scrollbar pb-2 md:pb-0 scroll-smooth snap-x snap-mandatory">
+            <div
+              ref={categoryScrollRef}
+              className="flex md:grid md:grid-cols-7 gap-3 sm:gap-4 overflow-x-auto no-scrollbar pb-2 md:pb-0 scroll-smooth touch-pan-x select-none cursor-grab active:cursor-grabbing"
+              style={{ WebkitOverflowScrolling: "touch", scrollbarWidth: "none" }}
+              onMouseDown={(e) => {
+                const el = categoryScrollRef.current;
+                if (!el) return;
+                el.isDown = true;
+                el.startX = e.pageX - el.offsetLeft;
+                el.scrollLeftStart = el.scrollLeft;
+              }}
+              onMouseLeave={() => {
+                if (categoryScrollRef.current) categoryScrollRef.current.isDown = false;
+              }}
+              onMouseUp={() => {
+                if (categoryScrollRef.current) categoryScrollRef.current.isDown = false;
+              }}
+              onMouseMove={(e) => {
+                const el = categoryScrollRef.current;
+                if (!el || !el.isDown) return;
+                e.preventDefault();
+                const x = e.pageX - el.offsetLeft;
+                const walk = (x - el.startX) * 1.5;
+                el.scrollLeft = el.scrollLeftStart - walk;
+              }}
+            >
               {categoriesList.map((cat) => {
                 const isActive = selectedCategory === cat.id;
                 return (
                   <button
                     key={cat.id}
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`group shrink-0 snap-start w-24 sm:w-28 md:w-auto p-2.5 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col items-center text-center ${
+                    className={`group shrink-0 w-24 sm:w-28 md:w-auto p-2.5 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col items-center text-center ${
                       isActive
                         ? "bg-[#faf6ee] border-[#0b351e] shadow-md scale-102 ring-2 ring-[#0b351e]"
                         : "bg-white border-[#e4ddcf] hover:border-[#0b351e]/50 hover:shadow-xs"
