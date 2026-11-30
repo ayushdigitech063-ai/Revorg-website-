@@ -21,7 +21,9 @@ import {
   Calendar,
   TrendingUp,
   Building2,
-  Boxes
+  Boxes,
+  ChevronDown,
+  ChevronUp
 } from "lucide-react";
 import { ourStoryService } from "@/services/ourStoryService";
 
@@ -38,6 +40,7 @@ const iconMap = {
 export default function OurStoryPage() {
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [storyData, setStoryData] = useState(null);
+  const [bioExpanded, setBioExpanded] = useState(false);
 
   // Progressive Milestone Timeline Steps (Fallback)
   const fallbackMilestones = [
@@ -356,9 +359,9 @@ export default function OurStoryPage() {
         {/* 4. Founder Profile & Vision */}
         <section className="py-18 sm:py-22 bg-[#faf6ee] border-b border-[#e7e0d3]">
           <Container>
-            <div className="max-w-5xl mx-auto bg-white rounded-3xl border border-[#e4ddcf] shadow-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              {/* Left Column: Founder Image with Full-Height Dynamic Framing */}
-              <div className="lg:col-span-5 relative min-h-[360px] sm:min-h-[440px] lg:min-h-full w-full bg-[#0b351e]/5">
+            <div className="max-w-5xl mx-auto bg-white rounded-3xl border border-[#e4ddcf] shadow-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+              {/* Left Column: Compact Elegant Founder Image Frame */}
+              <div className="lg:col-span-5 relative h-80 sm:h-96 lg:h-[430px] w-full bg-[#0b351e]/5">
                 <Image
                   src={founder.image || "/images/team/founder.jpg"}
                   alt={`${founder.name} - ${founder.designation}`}
@@ -372,43 +375,77 @@ export default function OurStoryPage() {
                 </div>
               </div>
 
-              {/* Right Column: Founder Story, Vision & Contact */}
-              <div className="lg:col-span-7 p-8 sm:p-10 lg:p-12 space-y-5 flex flex-col justify-between">
-                <div className="space-y-4">
+              {/* Right Column: Founder Story, Vision & Read More */}
+              <div className="lg:col-span-7 p-7 sm:p-9 lg:p-10 space-y-4 flex flex-col justify-between">
+                <div className="space-y-3.5">
                   <div className="flex items-center gap-2 text-[#c5b99f]">
-                    <Quote className="w-6 h-6 rotate-180" />
+                    <Quote className="w-5 h-5 rotate-180" />
                     <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#0b351e] font-sans">
                       {founder.tag}
                     </span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-serif text-[#0b351e] leading-snug">
+                  <h3 className="text-xl sm:text-2xl font-serif text-[#0b351e] leading-snug font-bold">
                     {founder.quote}
                   </h3>
 
-                  <div className="space-y-3 text-xs sm:text-sm text-[#77766d] leading-relaxed font-sans">
-                    {founder.bioParagraphs && founder.bioParagraphs.map((bio, idx) => (
-                      <p key={idx}>{bio}</p>
-                    ))}
+                  <div className="space-y-2.5 text-xs sm:text-sm text-[#77766d] leading-relaxed font-sans">
+                    {founder.bioParagraphs && (
+                      <>
+                        {/* Always show the first paragraph */}
+                        <p>{founder.bioParagraphs[0]}</p>
+
+                        {/* Expandable remaining paragraphs with smooth transition */}
+                        {bioExpanded ? (
+                          <div className="space-y-2.5 animate-in fade-in duration-200">
+                            {founder.bioParagraphs.slice(1).map((bio, idx) => (
+                              <p key={idx}>{bio}</p>
+                            ))}
+                          </div>
+                        ) : (
+                          founder.bioParagraphs.length > 1 && (
+                            <p className="line-clamp-2 text-stone-500">
+                              {founder.bioParagraphs[1]}
+                            </p>
+                          )
+                        )}
+
+                        {/* Read More / Read Less Toggle */}
+                        {founder.bioParagraphs.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() => setBioExpanded(!bioExpanded)}
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0b351e] hover:text-[#145a32] pt-1 cursor-pointer underline underline-offset-4"
+                          >
+                            <span>{bioExpanded ? "Read Less" : "Read Full Story"}</span>
+                            {bioExpanded ? (
+                              <ChevronUp className="w-3.5 h-3.5" />
+                            ) : (
+                              <ChevronDown className="w-3.5 h-3.5" />
+                            )}
+                          </button>
+                        )}
+                      </>
+                    )}
                   </div>
                 </div>
 
                 {/* Founder Details Footer */}
-                <div className="pt-6 border-t border-[#e4ddcf] flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-auto">
+                <div className="pt-4 border-t border-[#e4ddcf] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <h4 className="text-lg font-serif text-[#0b351e] font-bold">
+                    <h4 className="text-base sm:text-lg font-serif text-[#0b351e] font-bold">
                       {founder.name}
                     </h4>
-                    <p className="text-xs text-[#77766d] font-sans mt-0.5">
+                    <p className="text-xs text-[#77766d] font-sans">
                       {founder.designation}
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2.5">
                     {founder.email && (
                       <a
                         href={`mailto:${founder.email}`}
-                        className="inline-flex items-center gap-1.5 text-xs text-[#0b351e] hover:text-[#145a32] bg-[#faf6ee] hover:bg-[#f0eadf] px-3.5 py-2 rounded-full border border-[#e4ddcf] transition-colors font-medium"
+                        className="inline-flex items-center gap-1.5 text-xs text-[#0b351e] hover:text-[#145a32] bg-[#faf6ee] hover:bg-[#f0eadf] px-3.5 py-1.5 rounded-full border border-[#e4ddcf] transition-colors font-medium"
                         aria-label="Email Founder"
                       >
                         <Mail className="w-3.5 h-3.5 text-[#0b351e]" />
@@ -421,10 +458,10 @@ export default function OurStoryPage() {
                         href={founder.linkedinUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="w-9 h-9 rounded-full bg-[#0b351e] text-white flex items-center justify-center hover:bg-[#145a32] transition-colors"
+                        className="w-8 h-8 rounded-full bg-[#0b351e] text-white flex items-center justify-center hover:bg-[#145a32] transition-colors"
                         aria-label="Founder LinkedIn Profile"
                       >
-                        <LinkedinIcon className="w-4 h-4" />
+                        <LinkedinIcon className="w-3.5 h-3.5" />
                       </a>
                     )}
                   </div>
