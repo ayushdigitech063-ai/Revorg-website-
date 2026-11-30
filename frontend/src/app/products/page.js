@@ -212,15 +212,15 @@ function ProductsPageContent() {
               )}
             </div>
 
-            {/* Small Boxes: Image on Top, Name Below */}
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-3 sm:gap-4">
+            {/* Horizontal Scrollable Row on Mobile, Grid on Larger Screens */}
+            <div className="flex md:grid md:grid-cols-7 gap-3 sm:gap-4 overflow-x-auto no-scrollbar pb-2 md:pb-0 scroll-smooth snap-x snap-mandatory">
               {categoriesList.map((cat) => {
                 const isActive = selectedCategory === cat.id;
                 return (
                   <button
                     key={cat.id}
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`group p-2.5 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col items-center text-center ${
+                    className={`group shrink-0 snap-start w-24 sm:w-28 md:w-auto p-2.5 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col items-center text-center ${
                       isActive
                         ? "bg-[#faf6ee] border-[#0b351e] shadow-md scale-102 ring-2 ring-[#0b351e]"
                         : "bg-white border-[#e4ddcf] hover:border-[#0b351e]/50 hover:shadow-xs"
