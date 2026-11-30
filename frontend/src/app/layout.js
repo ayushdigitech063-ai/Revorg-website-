@@ -1,6 +1,7 @@
 import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import ToastProvider from "@/components/common/ToastProvider";
+import FloatingWidgets from "@/components/common/FloatingWidgets";
 
 // Official Google Font Playfair Display (exact font in the user's reference design)
 const playfair = Playfair_Display({
@@ -194,6 +195,7 @@ export default function RootLayout({ children }) {
       <body className="min-h-screen bg-[var(--color-background)] text-[var(--color-text)] font-sans antialiased selection:bg-[#0b351e] selection:text-[#faf6ee]">
         <ToastProvider />
         {children}
+        <FloatingWidgets />
       </body>
     </html>
   );
