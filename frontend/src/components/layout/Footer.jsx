@@ -23,12 +23,12 @@ export default function Footer() {
               Quick Links
             </h4>
             <ul className="space-y-2 text-xs text-white/70 font-sans">
-              <li><Link href="#" className="hover:text-white transition-colors">Home</Link></li>
-              <li><Link href="#categories" className="hover:text-white transition-colors">Corporate Gifts</Link></li>
-              <li><Link href="#categories" className="hover:text-white transition-colors">Welcome Kits</Link></li>
-              <li><Link href="#categories" className="hover:text-white transition-colors">Branded Merchandise</Link></li>
-              <li><Link href="#why-choose-us" className="hover:text-white transition-colors">Our Story</Link></li>
-              <li><Link href="#quote" className="hover:text-white transition-colors">Contact</Link></li>
+              <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
+              <li><Link href="/products" className="hover:text-white transition-colors">Corporate Gifts</Link></li>
+              <li><Link href="/categories" className="hover:text-white transition-colors">Welcome Kits</Link></li>
+              <li><Link href="/products" className="hover:text-white transition-colors">Branded Merchandise</Link></li>
+              <li><Link href="/our-story" className="hover:text-white transition-colors">Our Story</Link></li>
+              <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
             </ul>
           </div>
 
@@ -38,11 +38,11 @@ export default function Footer() {
               Customer Support
             </h4>
             <ul className="space-y-2 text-xs text-white/70 font-sans">
-              <li><Link href="#faqs" className="hover:text-white transition-colors">FAQs</Link></li>
-              <li><Link href="#shipping" className="hover:text-white transition-colors">Shipping Policy</Link></li>
-              <li><Link href="#return" className="hover:text-white transition-colors">Return Policy</Link></li>
-              <li><Link href="#terms" className="hover:text-white transition-colors">Terms & Conditions</Link></li>
-              <li><Link href="#privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
+              <li><Link href="/faqs" className="hover:text-white transition-colors">FAQs</Link></li>
+              <li><Link href="/shipping-policy" className="hover:text-white transition-colors">Shipping Policy</Link></li>
+              <li><Link href="/return-policy" className="hover:text-white transition-colors">Return Policy</Link></li>
+              <li><Link href="/terms-and-conditions" className="hover:text-white transition-colors">Terms &amp; Conditions</Link></li>
+              <li><Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
             </ul>
           </div>
 
