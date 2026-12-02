@@ -425,75 +425,10 @@ function HomepageCustomizerContent() {
                     />
                   </div>
 
-                  {/* Primary Hero Background Video or Image */}
-                  <div className="md:col-span-2 space-y-4 pt-4 border-t border-stone-200">
-                    <div>
-                      <h4 className="text-sm font-bold text-[#103B25]">
-                        Background Video (Priority)
-                      </h4>
-                      <p className="text-xs text-stone-500">
-                        Upload or paste your brand video URL. Jab video uploaded hoga, hero background mein <strong>autoplay looping video</strong> chalegi.
-                      </p>
-                    </div>
-
-                    <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-                      <div className="relative w-32 h-20 rounded-xl overflow-hidden bg-stone-100 border border-stone-200 shrink-0 flex items-center justify-center">
-                        {content.hero?.videoUrl ? (
-                          <video
-                            src={content.hero.videoUrl}
-                            className="w-full h-full object-cover"
-                            muted
-                            playsInline
-                          />
-                        ) : (
-                          <Video className="w-6 h-6 text-stone-400" />
-                        )}
-                      </div>
-
-                      <div className="flex-1 w-full space-y-2">
-                        <div className="flex gap-2">
-                          <input
-                            type="text"
-                            value={content.hero?.videoUrl || ""}
-                            onChange={(e) =>
-                              setContent({
-                                ...content,
-                                hero: { ...content.hero, videoUrl: e.target.value },
-                              })
-                            }
-                            placeholder="Enter video URL or upload MP4/WebM"
-                            className="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-[#103B25]"
-                          />
-
-                          <label className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#103B25] text-white hover:bg-[#0c2f1d] text-xs font-semibold cursor-pointer shrink-0 transition-colors">
-                            {uploadingVideo ? (
-                              <>
-                                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                                <span>Uploading...</span>
-                              </>
-                            ) : (
-                              <>
-                                <Upload className="w-3.5 h-3.5" />
-                                <span>Upload Video</span>
-                              </>
-                            )}
-                            <input
-                              type="file"
-                              accept="video/*"
-                              disabled={uploadingVideo}
-                              onChange={handleVideoUpload}
-                              className="hidden"
-                            />
-                          </label>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Fallback Banner Image */}
-                  <div className="md:col-span-2 space-y-2 pt-4 border-t border-stone-100">
+                  {/* Primary Slide 1 Banner Image */}
+                  <div className="md:col-span-2 space-y-2 pt-4 border-t border-stone-200">
                     <label className="block text-xs font-semibold text-stone-700">
-                      Fallback Hero Banner Image (Agar video na chal raha ho)
+                      Slide 1 Hero Banner Image (Primary)
                     </label>
                     <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
                       <div className="relative w-32 h-20 rounded-xl overflow-hidden bg-stone-100 border border-stone-200 shrink-0 flex items-center justify-center">
