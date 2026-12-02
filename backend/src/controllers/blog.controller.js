@@ -22,6 +22,7 @@ const sampleBlogs = [
       <p>With teams distributed across tier-1, tier-2, and tier-3 cities, centralized fulfillment with real-time tracking is now a standard enterprise expectation.</p>
     `,
     coverImage: '/images/hero/hero-banner-main.jpg',
+    videoUrl: 'https://www.youtube.com/watch?v=LXb3EKWsInQ',
     category: 'Trends & Insights',
     tags: ['Corporate Gifting', 'Trends 2026', 'Welcome Kits'],
     author: {
