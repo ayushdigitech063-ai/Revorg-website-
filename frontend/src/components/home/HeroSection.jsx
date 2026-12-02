@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Play, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import Container from "@/components/common/Container";
 import Button from "@/components/common/Button";
 
@@ -112,7 +112,6 @@ export default function HeroSection({ data, onWatchVideo, onExplore }) {
 
   const exploreBtnText = data?.exploreBtnText || "Explore Our Collection";
   const exploreBtnLink = data?.exploreBtnLink || "#categories";
-  const videoBtnText = data?.videoBtnText || "Watch Video";
 
   const isMp4Video = typeof bgVideo === "string" && bgVideo.trim().length > 0 && (bgVideo.includes(".mp4") || bgVideo.includes("video/upload"));
 

@@ -4,6 +4,14 @@ import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { MessageSquare, X, Send, Bot, Sparkles, CheckCircle2, Package, Gift, Award, Briefcase } from "lucide-react";
 import { enquiryService } from "@/services/enquiryService";
+import { contactInfoService } from "@/services/contactInfoService";
+
+function formatWhatsAppDigits(raw) {
+  const digits = String(raw || "").replace(/\D/g, "");
+  if (!digits) return "917303232223";
+  if (digits.length === 10) return `91${digits}`;
+  return digits;
+}
 
 const SERVICES_LIST = [
   { id: "welcome-kits", name: "Employee Welcome Kits", desc: "Joining swag, notebooks, bottles & hoodies" },
@@ -33,9 +41,31 @@ export default function FloatingWidgets() {
     budget: "Flexible",
   });
 
-  const whatsappNumber = "919876543210";
+  const [whatsappNumber, setWhatsappNumber] = useState("917303232223");
   const whatsappMessage = encodeURIComponent("Hi REVORG Team, I would like to enquire about corporate gifting and welcome kits.");
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+  const whatsappUrl = `https://wa.me/${formatWhatsAppDigits(whatsappNumber)}?text=${whatsappMessage}`;
+
+  useEffect(() => {
+    const loadWhatsApp = async () => {
+      const data = await contactInfoService.getPublicContent();
+      const dynamicNum = data?.contactInfo?.whatsappNumber || data?.contactInfo?.phone;
+      if (dynamicNum) {
+        setWhatsappNumber(formatWhatsAppDigits(dynamicNum));
+      }
+    };
+    loadWhatsApp();
+
+    const handleUpdate = (e) => {
+      const nextNum = e?.detail?.whatsappNumber || e?.detail?.phone;
+      if (nextNum) {
+        setWhatsappNumber(formatWhatsAppDigits(nextNum));
+      } else {
+        loadWhatsApp();
+      }
+    };
+    window.addEventListener("revorg_contact_updated", handleUpdate);
+    return () => window.removeEventListener("revorg_contact_updated", handleUpdate);
+  }, []);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });

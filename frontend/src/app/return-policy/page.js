@@ -54,7 +54,7 @@ export default function ReturnPolicyPage() {
               <section className="space-y-2">
                 <h2 className="text-base font-semibold text-[#0b351e]">4. How to Request a Replacement</h2>
                 <p>
-                  Email us at <strong>corporate@revorg.com</strong> with your order reference number, consignment tracking ID, and images of the damaged unit. Replacements are expedited within 48–72 hours.
+                  Email us at <strong>Info.revorg@gmail.com</strong> with your order reference number, consignment tracking ID, and images of the damaged unit. Replacements are expedited within 48–72 hours.
                 </p>
               </section>
             </div>

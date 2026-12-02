@@ -108,8 +108,10 @@ const subscribeNewsletter = asyncHandler(async (req, res) => {
 // Settings Controller
 let settingsState = {
   companyName: 'REVORG Corporate Gifting',
-  supportEmail: 'contact@revorg.com',
-  supportPhone: '+91 98765 43210',
+  supportEmail: 'Info.revorg@gmail.com',
+  supportPhone: '+91 73032 32223',
+  whatsappNumber: '917303232223',
+  address: '6904, Nabi Karim Rd. Bagichi Allauddin, Paharganj, New Delhi 110055',
   currency: 'INR',
   minimumOrderValue: 25000,
   enableAutoQuotes: true

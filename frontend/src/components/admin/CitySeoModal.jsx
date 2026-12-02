@@ -537,7 +537,7 @@ export default function CitySeoModal({ city, isOpen, onClose, onSave }) {
                       name: `REVORG Corporate Gifting ${city.name}`,
                       image: "https://revorg.in/images/hero/hero-banner-main.jpg",
                       url: currentLiveUrl,
-                      telephone: "+919876543210",
+                      telephone: "+917303232223",
                       priceRange: "₹₹",
                       address: {
                         "@type": "PostalAddress",

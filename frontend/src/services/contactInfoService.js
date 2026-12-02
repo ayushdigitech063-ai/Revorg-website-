@@ -1,10 +1,14 @@
 import { apiFetch } from "./apiClient";
 
 export const contactInfoService = {
-  // Public endpoint
+  // Public endpoint (safe fallback when backend is unavailable)
   async getPublicContent() {
-    const res = await apiFetch("/contact-info/public");
-    return res?.data;
+    try {
+      const res = await apiFetch("/contact-info/public");
+      return res?.data || null;
+    } catch {
+      return null;
+    }
   },
 
   // Admin endpoints

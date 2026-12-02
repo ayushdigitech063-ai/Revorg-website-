@@ -52,12 +52,19 @@ export default function ContactPage() {
     title: "We’d Love to Hear From You.",
     description:
       "Reach out for bespoke quotations, product catalogs, sample box requests, or warehouse dispatch inquiries.",
-    email: "corporate@revorg.com",
-    phone: "+91 98765 43210 / +91 91234 56789",
+    email: "Info.revorg@gmail.com",
+    phone: "+91 73032 32223",
+    whatsappNumber: "917303232223",
     address:
-      "REVORG Brand Studio, Tech Innovation Hub, Sector 62, Noida, NCR, India",
+      "6904, Nabi Karim Rd. Bagichi Allauddin, Paharganj, New Delhi 110055",
     businessHours: "Monday – Saturday: 9:30 AM – 7:00 PM IST",
   };
+
+  const whatsappDigits = (() => {
+    const digits = String(info.whatsappNumber || info.phone || "917303232223").replace(/\D/g, "");
+    if (digits.length === 10) return `91${digits}`;
+    return digits || "917303232223";
+  })();
 
   const formSection = contactData?.formSection || {
     badge: "SEND A DIRECT MESSAGE",
@@ -151,9 +158,26 @@ export default function ContactPage() {
                     <div className="w-9 h-9 rounded-xl bg-[#0b351e]/10 text-[#0b351e] flex items-center justify-center shrink-0">
                       <Phone className="w-4.5 h-4.5" />
                     </div>
-                    <div>
+                    <div className="space-y-1">
                       <h4 className="text-xs font-semibold text-[#17251b]">Call / WhatsApp Support</h4>
-                      <p className="text-xs text-[#77766d] font-medium">{info.phone}</p>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <a
+                          href={`tel:${String(info.phone || "+917303232223").replace(/[^+\d]/g, "")}`}
+                          className="text-xs text-[#0b351e] hover:underline font-medium"
+                        >
+                          {info.phone}
+                        </a>
+                        <span className="text-[#c5b99f]">•</span>
+                        <a
+                          href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent("Hi REVORG Team, I would like to enquire about corporate gifting.")}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#103B25] hover:underline"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
+                          Chat on WhatsApp
+                        </a>
+                      </div>
                     </div>
                   </div>
 
@@ -263,7 +287,7 @@ export default function ContactPage() {
                             pattern="[0-9]{10}"
                             value={formData.phone}
                             onChange={handleChange}
-                            placeholder="9876543210"
+                            placeholder="7303232223"
                             className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-white/15 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:border-white"
                           />
                         </div>

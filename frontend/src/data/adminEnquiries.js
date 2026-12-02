@@ -231,9 +231,10 @@ export const initialAdminSettings = {
   general: {
     siteName: "REVORG – Premium Corporate Gifting",
     siteTagline: "More Than Merchandise. We Craft Meaningful Experiences.",
-    contactEmail: "corporate@revorg.com",
-    contactPhone: "+91 98765 43210",
-    headquarters: "REVORG Brand Studio, Tech Innovation Hub, Sector 62, Noida, NCR, India",
+    contactEmail: "Info.revorg@gmail.com",
+    contactPhone: "+91 73032 32223",
+    whatsappNumber: "917303232223",
+    headquarters: "6904, Nabi Karim Rd. Bagichi Allauddin, Paharganj, New Delhi 110055",
     businessHours: "Monday – Saturday: 9:30 AM – 7:00 PM IST",
   },
   social: {

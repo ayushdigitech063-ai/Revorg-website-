@@ -1,10 +1,40 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Heart } from "lucide-react";
+import { Heart, Phone, Mail, MapPin } from "lucide-react";
 import Container from "@/components/common/Container";
 import BrandLogo from "@/components/layout/BrandLogo";
 import { LinkedinIcon, InstagramIcon, YoutubeIcon, FacebookIcon } from "@/components/common/SocialIcons";
+import { contactInfoService } from "@/services/contactInfoService";
+
+const DEFAULT_FOOTER_CONTACT = {
+  email: "Info.revorg@gmail.com",
+  phone: "+91 73032 32223",
+  address: "6904, Nabi Karim Rd. Bagichi Allauddin, Paharganj, New Delhi 110055",
+};
 
 export default function Footer() {
+  const [contact, setContact] = useState(DEFAULT_FOOTER_CONTACT);
+
+  useEffect(() => {
+    const loadContact = async () => {
+      const data = await contactInfoService.getPublicContent();
+      if (data?.contactInfo) {
+        setContact({
+          email: data.contactInfo.email || DEFAULT_FOOTER_CONTACT.email,
+          phone: data.contactInfo.phone || DEFAULT_FOOTER_CONTACT.phone,
+          address: data.contactInfo.address || DEFAULT_FOOTER_CONTACT.address,
+        });
+      }
+    };
+    loadContact();
+
+    const onUpdate = () => loadContact();
+    window.addEventListener("revorg_contact_updated", onUpdate);
+    return () => window.removeEventListener("revorg_contact_updated", onUpdate);
+  }, []);
+
   return (
     <footer className="w-full bg-[#0b351e] text-[#faf6ee] pt-14 pb-8 border-t border-[#145a32]">
       <Container>
@@ -15,6 +45,24 @@ export default function Footer() {
             <p className="text-xs text-white/70 max-w-sm leading-relaxed font-sans">
               REVORG delivers thoughtfully designed corporate gifting, customized employee welcome kits, and premium branded merchandise that strengthen lasting relationships.
             </p>
+            <div className="space-y-1.5 pt-1 text-xs text-white/75 font-sans">
+              <div className="flex items-center gap-2">
+                <Phone className="w-3.5 h-3.5 text-[#c5b99f] shrink-0" />
+                <a href={`tel:${String(contact.phone).replace(/[^+\d]/g, "")}`} className="hover:text-white transition-colors">
+                  {contact.phone}
+                </a>
+              </div>
+              <div className="flex items-center gap-2">
+                <Mail className="w-3.5 h-3.5 text-[#c5b99f] shrink-0" />
+                <a href={`mailto:${contact.email}`} className="hover:text-white transition-colors">
+                  {contact.email}
+                </a>
+              </div>
+              <div className="flex items-start gap-2">
+                <MapPin className="w-3.5 h-3.5 text-[#c5b99f] shrink-0 mt-0.5" />
+                <span className="max-w-sm leading-relaxed">{contact.address}</span>
+              </div>
+            </div>
           </div>
 
           {/* Quick Links */}
@@ -28,6 +76,7 @@ export default function Footer() {
               <li><Link href="/categories" className="hover:text-white transition-colors">Welcome Kits</Link></li>
               <li><Link href="/products" className="hover:text-white transition-colors">Branded Merchandise</Link></li>
               <li><Link href="/our-story" className="hover:text-white transition-colors">Our Story</Link></li>
+              <li><Link href="/blog" className="hover:text-white transition-colors">Blog</Link></li>
               <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
             </ul>
           </div>

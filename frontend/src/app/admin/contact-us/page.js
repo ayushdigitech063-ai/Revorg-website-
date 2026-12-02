@@ -13,6 +13,7 @@ import {
   ExternalLink,
   AlertCircle,
   Send,
+  MessageCircle,
   Sliders,
 } from "lucide-react";
 import { contactInfoService } from "@/services/contactInfoService";
@@ -36,10 +37,11 @@ export default function AdminContactUsPage() {
       title: "We’d Love to Hear From You.",
       description:
         "Reach out for bespoke quotations, product catalogs, sample box requests, or warehouse dispatch inquiries.",
-      email: "corporate@revorg.com",
-      phone: "+91 98765 43210 / +91 91234 56789",
+      email: "Info.revorg@gmail.com",
+      phone: "+91 73032 32223",
+      whatsappNumber: "917303232223",
       address:
-        "REVORG Brand Studio, Tech Innovation Hub, Sector 62, Noida, NCR, India",
+        "6904, Nabi Karim Rd. Bagichi Allauddin, Paharganj, New Delhi 110055",
       businessHours: "Monday – Saturday: 9:30 AM – 7:00 PM IST",
     },
     formSection: {
@@ -74,8 +76,20 @@ export default function AdminContactUsPage() {
     try {
       setSaving(true);
       setErrorMessage("");
-      await contactInfoService.updateContent(content);
-      toast.success("Contact details updated and live!");
+      const updated = await contactInfoService.updateContent(content);
+      if (updated) {
+        setContent(updated);
+      }
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(
+          new CustomEvent("revorg_contact_updated", {
+            detail: content.contactInfo,
+          })
+        );
+      }
+      setSaveSuccess(true);
+      toast.success("Contact & WhatsApp details updated and live!");
+      setTimeout(() => setSaveSuccess(false), 3500);
     } catch (err) {
       console.error("Error saving Contact info:", err);
       toast.error("Failed to update contact info.");
@@ -309,7 +323,7 @@ export default function AdminContactUsPage() {
 
                 <div>
                   <label className="block text-xs font-semibold text-stone-700 mb-1.5">
-                    Phone & WhatsApp Numbers
+                    Phone Number (Call Support)
                   </label>
                   <div className="flex items-center gap-2">
                     <PhoneCall className="w-4 h-4 text-stone-400 shrink-0" />
@@ -322,9 +336,34 @@ export default function AdminContactUsPage() {
                           contactInfo: { ...content.contactInfo, phone: e.target.value },
                         })
                       }
+                      placeholder="e.g. +91 73032 32223"
                       className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-[#103B25]"
                     />
                   </div>
+                </div>
+
+                <div className="md:col-span-2">
+                  <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+                    WhatsApp Number (Floating Chat Button &amp; Direct Enquiries)
+                  </label>
+                  <div className="flex items-center gap-2">
+                    <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0" />
+                    <input
+                      type="text"
+                      value={content.contactInfo?.whatsappNumber || ""}
+                      onChange={(e) =>
+                        setContent({
+                          ...content,
+                          contactInfo: { ...content.contactInfo, whatsappNumber: e.target.value },
+                        })
+                      }
+                      placeholder="e.g. 917303232223 or 7303232223"
+                      className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-[#103B25]"
+                    />
+                  </div>
+                  <p className="text-[11px] text-stone-500 mt-1">
+                    Enter 10-digit mobile number or with country code (e.g. <code>917303232223</code>). Updates the live WhatsApp chat button across the website.
+                  </p>
                 </div>
 
                 <div className="md:col-span-2">

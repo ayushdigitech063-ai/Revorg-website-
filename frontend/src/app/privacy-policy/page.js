@@ -54,7 +54,7 @@ export default function PrivacyPolicyPage() {
               <section className="space-y-2">
                 <h2 className="text-base font-semibold text-[#0b351e]">4. Contact Us Regarding Privacy</h2>
                 <p>
-                  For any privacy or data protection inquiries, email our compliance team at <strong>privacy@revorg.com</strong> or <strong>corporate@revorg.com</strong>.
+                  For any privacy or data protection inquiries, email our compliance team at <strong>Info.revorg@gmail.com</strong>.
                 </p>
               </section>
             </div>

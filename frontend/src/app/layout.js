@@ -110,10 +110,20 @@ const structuredData = {
       },
       "image": `${siteUrl}/logos/revorg-logo-dark.png`,
       "description": "Leading corporate gifting, employee onboarding kits and branded swag provider in India.",
+      "email": "Info.revorg@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "6904, Nabi Karim Rd. Bagichi Allauddin, Paharganj",
+        "addressLocality": "New Delhi",
+        "addressRegion": "Delhi",
+        "postalCode": "110055",
+        "addressCountry": "IN"
+      },
       "contactPoint": [
         {
           "@type": "ContactPoint",
-          "telephone": "+91-98765-43210",
+          "telephone": "+91-73032-32223",
+          "email": "Info.revorg@gmail.com",
           "contactType": "customer service",
           "areaServed": "IN",
           "availableLanguage": ["English", "Hindi"]

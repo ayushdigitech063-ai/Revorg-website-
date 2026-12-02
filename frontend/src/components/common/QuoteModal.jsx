@@ -213,7 +213,7 @@ export default function QuoteModal({ isOpen, onClose, initialProduct = "", initi
                       pattern="[0-9]{10}"
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="9876543210"
+                      placeholder="7303232223"
                       className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white border border-[#e4ddcf] text-[#17251b] placeholder-[#77766d]/60 focus:outline-none focus:border-[#0b351e] focus:ring-1 focus:ring-[#0b351e]"
                     />
                   </div>

@@ -63,7 +63,7 @@ export default function ShippingPolicyPage() {
               <section className="space-y-2">
                 <h2 className="text-base font-semibold text-[#0b351e]">5. Dispatch Tracking &amp; Support</h2>
                 <p>
-                  Once dispatched, real-time AWB tracking numbers are uploaded to your client dashboard and emailed to the account manager. For queries, contact our logistics desk at <strong>corporate@revorg.com</strong>.
+                  Once dispatched, real-time AWB tracking numbers are uploaded to your client dashboard and emailed to the account manager. For queries, contact our logistics desk at <strong>Info.revorg@gmail.com</strong>.
                 </p>
               </section>
             </div>

@@ -1,5 +1,13 @@
 const mongoose = require('mongoose');
 
+const DEFAULT_CONTACT_INFO = {
+  email: 'Info.revorg@gmail.com',
+  phone: '+91 73032 32223',
+  whatsappNumber: '917303232223',
+  address: '6904, Nabi Karim Rd. Bagichi Allauddin, Paharganj, New Delhi 110055',
+  businessHours: 'Monday – Saturday: 9:30 AM – 7:00 PM IST',
+};
+
 const contactInfoSchema = new mongoose.Schema(
   {
     hero: {
@@ -19,16 +27,16 @@ const contactInfoSchema = new mongoose.Schema(
         default:
           'Reach out for bespoke quotations, product catalogs, sample box requests, or warehouse dispatch inquiries.',
       },
-      email: { type: String, default: 'corporate@revorg.com' },
-      phone: { type: String, default: '+91 98765 43210 / +91 91234 56789' },
+      email: { type: String, default: DEFAULT_CONTACT_INFO.email },
+      phone: { type: String, default: DEFAULT_CONTACT_INFO.phone },
+      whatsappNumber: { type: String, default: DEFAULT_CONTACT_INFO.whatsappNumber },
       address: {
         type: String,
-        default:
-          'REVORG Brand Studio, Tech Innovation Hub, Sector 62, Noida, NCR, India',
+        default: DEFAULT_CONTACT_INFO.address,
       },
       businessHours: {
         type: String,
-        default: 'Monday – Saturday: 9:30 AM – 7:00 PM IST',
+        default: DEFAULT_CONTACT_INFO.businessHours,
       },
     },
     formSection: {
@@ -60,11 +68,7 @@ contactInfoSchema.statics.getOrCreateDefault = async function () {
         title: 'We’d Love to Hear From You.',
         description:
           'Reach out for bespoke quotations, product catalogs, sample box requests, or warehouse dispatch inquiries.',
-        email: 'corporate@revorg.com',
-        phone: '+91 98765 43210 / +91 91234 56789',
-        address:
-          'REVORG Brand Studio, Tech Innovation Hub, Sector 62, Noida, NCR, India',
-        businessHours: 'Monday – Saturday: 9:30 AM – 7:00 PM IST',
+        ...DEFAULT_CONTACT_INFO,
       },
       formSection: {
         badge: 'SEND A DIRECT MESSAGE',
@@ -74,7 +78,39 @@ contactInfoSchema.statics.getOrCreateDefault = async function () {
         submitButtonText: 'Send Message',
       },
     });
+    return doc;
   }
+
+  // Migrate untouched legacy placeholder defaults if still present in DB
+  let needsSave = false;
+  if (doc.contactInfo) {
+    if (doc.contactInfo.email === 'corporate@revorg.com') {
+      doc.contactInfo.email = DEFAULT_CONTACT_INFO.email;
+      needsSave = true;
+    }
+    if (
+      doc.contactInfo.phone === '+91 98765 43210 / +91 91234 56789' ||
+      doc.contactInfo.phone === '+91 98765 43210'
+    ) {
+      doc.contactInfo.phone = DEFAULT_CONTACT_INFO.phone;
+      needsSave = true;
+    }
+    if (!doc.contactInfo.whatsappNumber) {
+      doc.contactInfo.whatsappNumber = DEFAULT_CONTACT_INFO.whatsappNumber;
+      needsSave = true;
+    }
+    if (
+      doc.contactInfo.address ===
+      'REVORG Brand Studio, Tech Innovation Hub, Sector 62, Noida, NCR, India'
+    ) {
+      doc.contactInfo.address = DEFAULT_CONTACT_INFO.address;
+      needsSave = true;
+    }
+    if (needsSave) {
+      await doc.save();
+    }
+  }
+
   return doc;
 };
 

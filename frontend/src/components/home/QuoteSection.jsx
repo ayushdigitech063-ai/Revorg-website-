@@ -153,7 +153,7 @@ export default function QuoteSection({ data }) {
                       pattern="[0-9]{10}"
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="9876543210"
+                      placeholder="7303232223"
                       className="w-full text-xs px-3 py-2 rounded-lg bg-white/15 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:border-white"
                     />
                   </div>
