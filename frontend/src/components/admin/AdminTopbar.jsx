@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { enquiryService } from "@/services/enquiryService";
+import { ourStoryService } from "@/services/ourStoryService";
 
 export default function AdminTopbar({
   onToggleSidebar,
@@ -31,6 +32,21 @@ export default function AdminTopbar({
   const [notifOpen, setNotifOpen] = useState(false);
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
+  const [ceoImage, setCeoImage] = useState("");
+
+  useEffect(() => {
+    const loadCeoImage = async () => {
+      try {
+        const story = await ourStoryService.getPublicContent();
+        if (story?.founder?.image) {
+          setCeoImage(story.founder.image);
+        }
+      } catch {
+        // Fallback to user avatar or default founder.jpg
+      }
+    };
+    loadCeoImage();
+  }, []);
 
   // Load leads from enquiryService & listen for real-time leads
   useEffect(() => {
@@ -192,10 +208,11 @@ export default function AdminTopbar({
           >
             <div className="relative w-9 h-9 rounded-full overflow-hidden border border-[#C5B99F] bg-[#103B25]/10">
               <Image
-                src={user?.avatar || "/images/team/founder.jpg"}
-                alt={user?.name || "Admin"}
+                src={ceoImage || user?.avatar || "/images/team/founder.jpg"}
+                alt={user?.name || "CEO / Admin"}
                 fill
                 className="object-cover"
+                unoptimized={(ceoImage || user?.avatar || "").startsWith("http")}
               />
             </div>
             <div className="hidden lg:flex flex-col text-left pr-1">
