@@ -67,9 +67,9 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-xs font-semibold tracking-wider uppercase text-white/90 mb-4">
+            <h2 className="text-xs font-semibold tracking-wider uppercase text-white/90 mb-4">
               Quick Links
-            </h4>
+            </h2>
             <ul className="space-y-2 text-xs text-white/70 font-sans">
               <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
               <li><Link href="/products" className="hover:text-white transition-colors">Corporate Gifts</Link></li>
@@ -83,9 +83,9 @@ export default function Footer() {
 
           {/* Customer Support */}
           <div>
-            <h4 className="text-xs font-semibold tracking-wider uppercase text-white/90 mb-4">
+            <h2 className="text-xs font-semibold tracking-wider uppercase text-white/90 mb-4">
               Customer Support
-            </h4>
+            </h2>
             <ul className="space-y-2 text-xs text-white/70 font-sans">
               <li><Link href="/faqs" className="hover:text-white transition-colors">FAQs</Link></li>
               <li><Link href="/shipping-policy" className="hover:text-white transition-colors">Shipping Policy</Link></li>
@@ -97,9 +97,9 @@ export default function Footer() {
 
           {/* Follow Us */}
           <div>
-            <h4 className="text-xs font-semibold tracking-wider uppercase text-white/90 mb-4">
+            <h2 className="text-xs font-semibold tracking-wider uppercase text-white/90 mb-4">
               Follow Us
-            </h4>
+            </h2>
             <div className="flex items-center gap-3 text-white/80">
               <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="LinkedIn">
                 <LinkedinIcon className="w-3.5 h-3.5" />

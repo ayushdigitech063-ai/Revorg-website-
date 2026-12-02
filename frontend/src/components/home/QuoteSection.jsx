@@ -161,8 +161,9 @@ export default function QuoteSection({ data }) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-medium text-white/90 mb-1">Estimated Quantity</label>
+                    <label htmlFor="quote-quantity" className="block text-[11px] font-medium text-white/90 mb-1">Estimated Quantity</label>
                     <select
+                      id="quote-quantity"
                       name="quantity"
                       value={formData.quantity}
                       onChange={handleChange}

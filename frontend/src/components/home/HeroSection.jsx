@@ -130,8 +130,11 @@ export default function HeroSection({ data, onWatchVideo, onExplore }) {
             title={slide.badge || "REVORG Corporate Gifting"}
             fill
             priority={index === 0}
+            loading={index === 0 ? "eager" : "lazy"}
+            fetchPriority={index === 0 ? "high" : "low"}
+            sizes="100vw"
+            quality={80}
             className="object-cover object-center"
-            unoptimized={typeof slide.image === "string" && slide.image.startsWith("http")}
           />
         </div>
       ))}
