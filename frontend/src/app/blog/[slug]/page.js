@@ -127,11 +127,13 @@ export default async function BlogPostPage({ params }) {
               <span className="text-[#77766d]">•</span>
               <span className="text-xs text-[#77766d] flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5" />{" "}
-                {new Date(blog.createdAt).toLocaleDateString("en-IN", {
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
-                })}
+                {blog.createdAt
+                  ? new Date(blog.createdAt).toLocaleDateString("en-IN", {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                    })
+                  : "Recent"}
               </span>
             </div>
 
@@ -181,7 +183,7 @@ export default async function BlogPostPage({ params }) {
           <article className="bg-white p-6 sm:p-12 rounded-3xl border border-[#e4ddcf] shadow-xs">
             <div
               className="prose prose-stone prose-headings:font-serif prose-headings:text-[#0b351e] prose-a:text-[#0b351e] prose-blockquote:border-[#c5b99f] max-w-none text-[#17251b] leading-relaxed text-sm sm:text-base space-y-4"
-              dangerouslySetInnerHTML={{ __html: blog.content }}
+              dangerouslySetInnerHTML={{ __html: blog.content || "" }}
             />
 
             {/* Tags section */}
