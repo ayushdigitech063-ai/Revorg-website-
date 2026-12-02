@@ -43,6 +43,12 @@ const blogSchema = new mongoose.Schema(
         trim: true,
       },
     ],
+    faqs: [
+      {
+        question: { type: String, trim: true },
+        answer: { type: String, trim: true },
+      },
+    ],
     author: {
       name: {
         type: String,

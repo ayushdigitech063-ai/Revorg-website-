@@ -133,7 +133,7 @@ const getAllBlogsAdmin = asyncHandler(async (req, res) => {
 
 // Admin: Create new blog
 const createBlog = asyncHandler(async (req, res) => {
-  const { title, excerpt, content, coverImage, videoUrl, category, tags, readTime, status, featured } = req.body;
+  const { title, excerpt, content, coverImage, videoUrl, category, tags, faqs, readTime, status, featured } = req.body;
   if (!title || !content) {
     throw new ApiError(400, 'Title and Content are required');
   }
@@ -149,6 +149,7 @@ const createBlog = asyncHandler(async (req, res) => {
     videoUrl: videoUrl || '',
     category: category || 'Corporate Gifting',
     tags: Array.isArray(tags) ? tags : (tags ? tags.split(',').map((t) => t.trim()) : []),
+    faqs: Array.isArray(faqs) ? faqs.filter((f) => f?.question?.trim() && f?.answer?.trim()) : [],
     readTime: readTime || '4 min read',
     status: status || 'Published',
     featured: Boolean(featured),

@@ -44,6 +44,7 @@ export default function AdminBlogsPage() {
     videoUrl: "",
     category: "Corporate Gifting",
     tags: "Corporate Gifting, Welcome Kits, Swag",
+    faqs: [],
     readTime: "4 min read",
     status: "Published",
     featured: false,
@@ -73,8 +74,10 @@ export default function AdminBlogsPage() {
       excerpt: "",
       content: "<p>Write your article here...</p>",
       coverImage: "/images/hero/hero-banner-main.jpg",
+      videoUrl: "",
       category: "Corporate Gifting",
       tags: "Corporate Gifting, Welcome Kits, Luxury",
+      faqs: [],
       readTime: "4 min read",
       status: "Published",
       featured: false,
@@ -93,6 +96,7 @@ export default function AdminBlogsPage() {
       videoUrl: blog.videoUrl || "",
       category: blog.category || "Corporate Gifting",
       tags: Array.isArray(blog.tags) ? blog.tags.join(", ") : (blog.tags || ""),
+      faqs: Array.isArray(blog.faqs) ? blog.faqs : [],
       readTime: blog.readTime || "4 min read",
       status: blog.status || "Published",
       featured: Boolean(blog.featured),
@@ -514,6 +518,79 @@ export default function AdminBlogsPage() {
                   placeholder="Corporate Gifting, Welcome Kits, Employee Retention"
                   className="w-full px-3.5 py-2 rounded-xl border border-stone-200 focus:outline-none focus:border-[#0b351e] text-xs"
                 />
+              </div>
+
+              {/* Dynamic Blog FAQs */}
+              <div className="pt-3 border-t border-stone-200 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <label className="block text-[11px] font-semibold text-stone-700">
+                      Blog FAQs (Shown on Article Page as &lt;h3&gt; &amp; &lt;p&gt;)
+                    </label>
+                    <p className="text-[10px] text-stone-500">
+                      Add as many FAQs as needed for this blog post.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        faqs: [...(prev.faqs || []), { question: "", answer: "" }],
+                      }))
+                    }
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0b351e] text-white text-[11px] font-semibold hover:bg-[#145a32] cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" /> Add FAQ
+                  </button>
+                </div>
+
+                {(formData.faqs || []).map((faq, idx) => (
+                  <div
+                    key={idx}
+                    className="p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-2 relative"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-bold uppercase text-[#0b351e]">
+                        FAQ #{idx + 1}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setFormData((prev) => ({
+                            ...prev,
+                            faqs: (prev.faqs || []).filter((_, i) => i !== idx),
+                          }))
+                        }
+                        className="text-red-600 hover:text-red-700 text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                      >
+                        <Trash2 className="w-3 h-3" /> Remove
+                      </button>
+                    </div>
+                    <input
+                      type="text"
+                      value={faq.question || ""}
+                      onChange={(e) => {
+                        const updated = [...(formData.faqs || [])];
+                        updated[idx] = { ...updated[idx], question: e.target.value };
+                        setFormData({ ...formData, faqs: updated });
+                      }}
+                      placeholder="FAQ Question (rendered as <h3>)"
+                      className="w-full px-3 py-2 rounded-lg border border-stone-200 bg-white text-xs focus:outline-none focus:border-[#0b351e]"
+                    />
+                    <textarea
+                      rows={2}
+                      value={faq.answer || ""}
+                      onChange={(e) => {
+                        const updated = [...(formData.faqs || [])];
+                        updated[idx] = { ...updated[idx], answer: e.target.value };
+                        setFormData({ ...formData, faqs: updated });
+                      }}
+                      placeholder="FAQ Answer (rendered as <p>)"
+                      className="w-full px-3 py-2 rounded-lg border border-stone-200 bg-white text-xs focus:outline-none focus:border-[#0b351e]"
+                    />
+                  </div>
+                ))}
               </div>
 
               {/* Bottom Buttons */}

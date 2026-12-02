@@ -262,6 +262,30 @@ export default async function BlogPostPage({ params }) {
                     ))}
                   </div>
                 )}
+
+                {/* Dynamic Blog FAQs (h3 question + p answer) */}
+                {Array.isArray(blog.faqs) && blog.faqs.length > 0 && (
+                  <div className="pt-8 mt-8 border-t border-[#f0eadf] space-y-5">
+                    <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#0b351e]">
+                      Frequently Asked Questions
+                    </h2>
+                    <div className="space-y-4">
+                      {blog.faqs.map((faq, idx) => (
+                        <div
+                          key={idx}
+                          className="p-4 sm:p-5 rounded-2xl bg-[#faf6ee] border border-[#e4ddcf] space-y-2"
+                        >
+                          <h3 className="text-sm sm:text-base font-serif font-bold text-[#0b351e]">
+                            {faq.question}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-[#17251b]/85 leading-relaxed">
+                            {faq.answer}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </article>
 
               {/* Author Bio Box */}
@@ -374,6 +398,40 @@ export default async function BlogPostPage({ params }) {
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
+
+              {/* More Blogs below Get in Touch */}
+              {otherBlogs.length > 0 && (
+                <div className="bg-white p-6 rounded-3xl border border-[#e4ddcf] shadow-xs space-y-4">
+                  <h2 className="text-base font-serif font-bold text-[#0b351e] border-l-3 border-[#0b351e] pl-3">
+                    More Articles
+                  </h2>
+                  <div className="space-y-3">
+                    {otherBlogs.slice(0, 4).map((item) => (
+                      <Link
+                        key={`more-${item.slug}`}
+                        href={`/blog/${item.slug}`}
+                        className="group flex items-center gap-3 p-2 rounded-2xl hover:bg-[#faf6ee] transition-colors"
+                      >
+                        <div className="relative w-14 h-12 rounded-xl overflow-hidden shrink-0 border border-[#e4ddcf]">
+                          <Image
+                            src={item.coverImage || "/images/hero/hero-banner-main.jpg"}
+                            alt={item.title}
+                            fill
+                            className="object-cover"
+                            unoptimized={(item.coverImage || "").startsWith("http")}
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <h3 className="text-xs font-semibold text-[#17251b] group-hover:text-[#0b351e] line-clamp-2 leading-snug">
+                            {item.title}
+                          </h3>
+                        </div>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#77766d] group-hover:text-[#0b351e] shrink-0" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
             </aside>
           </div>
 
