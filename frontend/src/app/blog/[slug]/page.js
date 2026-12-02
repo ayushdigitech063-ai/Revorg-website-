@@ -6,6 +6,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Container from "@/components/common/Container";
 import { blogService } from "@/services/blogService";
+import BlogVideoPlayer from "@/components/blog/BlogVideoPlayer";
 import { Clock, Calendar, ArrowLeft, Share2, Tag, BookOpen, CheckCircle2 } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -168,6 +169,13 @@ export default async function BlogPostPage({ params }) {
               unoptimized={(blog.coverImage || "").startsWith("http")}
             />
           </div>
+
+          {/* Fast Lazy-Loaded Blog Video Section (if videoUrl is present) */}
+          <BlogVideoPlayer
+            videoUrl={blog.videoUrl}
+            coverImage={blog.coverImage}
+            title={blog.title}
+          />
 
           {/* Rich HTML Content rendered from React Quill */}
           <article className="bg-white p-6 sm:p-12 rounded-3xl border border-[#e4ddcf] shadow-xs">

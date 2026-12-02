@@ -27,6 +27,11 @@ const blogSchema = new mongoose.Schema(
       type: String,
       default: '/images/hero/hero-banner-main.jpg',
     },
+    videoUrl: {
+      type: String,
+      trim: true,
+      default: '',
+    },
     category: {
       type: String,
       default: 'Corporate Gifting',

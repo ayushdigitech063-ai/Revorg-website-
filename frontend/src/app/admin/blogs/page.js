@@ -40,6 +40,7 @@ export default function AdminBlogsPage() {
     excerpt: "",
     content: "",
     coverImage: "/images/hero/hero-banner-main.jpg",
+    videoUrl: "",
     category: "Corporate Gifting",
     tags: "Corporate Gifting, Welcome Kits, Swag",
     readTime: "4 min read",
@@ -88,6 +89,7 @@ export default function AdminBlogsPage() {
       excerpt: blog.excerpt || "",
       content: blog.content || "",
       coverImage: blog.coverImage || "/images/hero/hero-banner-main.jpg",
+      videoUrl: blog.videoUrl || "",
       category: blog.category || "Corporate Gifting",
       tags: Array.isArray(blog.tags) ? blog.tags.join(", ") : (blog.tags || ""),
       readTime: blog.readTime || "4 min read",
@@ -424,6 +426,23 @@ export default function AdminBlogsPage() {
                     />
                   </label>
                 </div>
+              </div>
+
+              {/* Blog Video (Fast Lazy-Loaded YouTube / MP4) */}
+              <div>
+                <label className="block text-[11px] font-semibold text-stone-700 mb-1">
+                  Blog Video URL (Optional — YouTube / MP4, Fast Lazy-Loaded)
+                </label>
+                <input
+                  type="text"
+                  value={formData.videoUrl || ""}
+                  onChange={(e) => setFormData({ ...formData, videoUrl: e.target.value })}
+                  placeholder="https://www.youtube.com/watch?v=... or MP4/Cloudinary video URL"
+                  className="w-full px-3.5 py-2 rounded-xl border border-stone-200 focus:outline-none focus:border-[#0b351e] text-xs"
+                />
+                <p className="text-[10px] text-stone-500 mt-1">
+                  Uses click-to-play lazy loading so page speed &amp; response time stay fast even with videos.
+                </p>
               </div>
 
               {/* Excerpt / Summary */}
