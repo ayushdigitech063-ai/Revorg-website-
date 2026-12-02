@@ -113,44 +113,28 @@ export default function HeroSection({ data, onWatchVideo, onExplore }) {
   const exploreBtnText = data?.exploreBtnText || "Explore Our Collection";
   const exploreBtnLink = data?.exploreBtnLink || "#categories";
 
-  const isMp4Video = typeof bgVideo === "string" && bgVideo.trim().length > 0 && (bgVideo.includes(".mp4") || bgVideo.includes("video/upload"));
-
   return (
     <div className="relative w-full h-[82vh] min-h-[580px] max-h-[850px] flex flex-col justify-end overflow-hidden bg-[#17251B]">
-      {/* 1. Full-Bleed Background Media: Video or Full Image Slides */}
-      {isMp4Video ? (
-        <div className="absolute inset-0 z-0">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover object-center"
-          >
-            <source src={bgVideo} type="video/mp4" />
-          </video>
+      {/* 1. Full-Bleed Background Image Slider (No Video) */}
+      {configuredSlides.map((slide, index) => (
+        <div
+          key={`${slide.image}-${index}`}
+          className={`absolute inset-0 z-0 transition-opacity duration-1000 ease-in-out ${
+            activeSlide === index ? "opacity-100 scale-100" : "opacity-0 scale-105 pointer-events-none"
+          }`}
+          style={{ transitionProperty: "opacity, transform", transitionDuration: "1000ms" }}
+        >
+          <Image
+            src={slide.image}
+            alt={slide.badge || "REVORG Corporate Gifting"}
+            title={slide.badge || "REVORG Corporate Gifting"}
+            fill
+            priority={index === 0}
+            className="object-cover object-center"
+            unoptimized={typeof slide.image === "string" && slide.image.startsWith("http")}
+          />
         </div>
-      ) : (
-        configuredSlides.map((slide, index) => (
-          <div
-            key={`${slide.image}-${index}`}
-            className={`absolute inset-0 z-0 transition-opacity duration-1000 ease-in-out ${
-              activeSlide === index ? "opacity-100 scale-100" : "opacity-0 scale-105 pointer-events-none"
-            }`}
-            style={{ transitionProperty: "opacity, transform", transitionDuration: "1000ms" }}
-          >
-            <Image
-              src={slide.image}
-              alt={slide.badge || "REVORG Corporate Gifting"}
-              title={slide.badge || "REVORG Corporate Gifting"}
-              fill
-              priority={index === 0}
-              className="object-cover object-center"
-              unoptimized={typeof slide.image === "string" && slide.image.startsWith("http")}
-            />
-          </div>
-        ))
-      )}
+      ))}
 
       {/* Subtle Cinematic Overlays: Softened gradient for maximum image brightness & visibility */}
       <div className="absolute inset-0 z-1 bg-gradient-to-t from-black/50 via-black/15 to-transparent" />
