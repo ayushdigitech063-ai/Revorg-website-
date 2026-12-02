@@ -32,6 +32,7 @@ export default function AdminBlogsPage() {
   const [editingBlog, setEditingBlog] = useState(null);
   const [saving, setSaving] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
+  const [uploadingVideo, setUploadingVideo] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
   const [formData, setFormData] = useState({
@@ -113,6 +114,23 @@ export default function AdminBlogsPage() {
       toast.error("Image upload failed");
     } finally {
       setUploadingImage(false);
+    }
+  };
+
+  const handleVideoUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      setUploadingVideo(true);
+      const res = await uploadService.uploadVideo(file);
+      if (res?.url) {
+        setFormData((prev) => ({ ...prev, videoUrl: res.url }));
+        toast.success("Blog video uploaded to Cloudinary!");
+      }
+    } catch (err) {
+      toast.error(err.message || "Video upload failed");
+    } finally {
+      setUploadingVideo(false);
     }
   };
 
@@ -431,15 +449,28 @@ export default function AdminBlogsPage() {
               {/* Blog Video (Fast Lazy-Loaded YouTube / MP4) */}
               <div>
                 <label className="block text-[11px] font-semibold text-stone-700 mb-1">
-                  Blog Video URL (Optional — YouTube / MP4, Fast Lazy-Loaded)
+                  Blog Video URL / Upload (Optional — YouTube / MP4, Fast Lazy-Loaded)
                 </label>
-                <input
-                  type="text"
-                  value={formData.videoUrl || ""}
-                  onChange={(e) => setFormData({ ...formData, videoUrl: e.target.value })}
-                  placeholder="https://www.youtube.com/watch?v=... or MP4/Cloudinary video URL"
-                  className="w-full px-3.5 py-2 rounded-xl border border-stone-200 focus:outline-none focus:border-[#0b351e] text-xs"
-                />
+                <div className="flex items-center gap-3">
+                  <input
+                    type="text"
+                    value={formData.videoUrl || ""}
+                    onChange={(e) => setFormData({ ...formData, videoUrl: e.target.value })}
+                    placeholder="https://www.youtube.com/watch?v=... or upload MP4/WebM"
+                    className="flex-1 px-3.5 py-2 rounded-xl border border-stone-200 focus:outline-none focus:border-[#0b351e] text-xs"
+                  />
+                  <label className="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 border border-stone-300 text-stone-700 font-medium cursor-pointer flex items-center gap-1.5 shrink-0">
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>{uploadingVideo ? "Uploading..." : "Upload Video"}</span>
+                    <input
+                      type="file"
+                      accept="video/*"
+                      onChange={handleVideoUpload}
+                      className="hidden"
+                      disabled={uploadingVideo}
+                    />
+                  </label>
+                </div>
                 <p className="text-[10px] text-stone-500 mt-1">
                   Uses click-to-play lazy loading so page speed &amp; response time stay fast even with videos.
                 </p>
