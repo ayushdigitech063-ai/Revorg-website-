@@ -2,6 +2,7 @@ const Enquiry = require('../models/Enquiry');
 const { ApiError } = require('../utils/ApiError');
 const { ApiResponse } = require('../utils/ApiResponse');
 const { asyncHandler } = require('../utils/asyncHandler');
+const { sendEnquiryEmail } = require('../utils/sendEnquiryEmail');
 
 const sampleEnquiries = [
   { _id: 'enq-101', name: 'Vikramaditya Roy', company: 'Zomato Enterprise', email: 'v.roy@zomato.in', phone: '+91 98765 43210', category: 'Executive Kits', quantity: 250, budget: 'Rs. 2,500/kit', message: 'Requirement for annual leadership summit welcome boxes with debossed names.', status: 'New', createdAt: '2026-11-25T10:30:00.000Z' },
@@ -24,10 +25,16 @@ const createEnquiry = asyncHandler(async (req, res) => {
   try {
     const enq = await Enquiry.create(req.body);
     inMemoryEnquiries.unshift(enq.toObject());
+    sendEnquiryEmail(enq.toObject()).catch((err) =>
+      console.error('[Brevo] Enquiry email failed:', err.message)
+    );
     return res.status(201).json(new ApiResponse(201, enq, 'Enquiry submitted successfully'));
   } catch (err) {
     const fallback = { _id: `enq-${Date.now()}`, ...req.body, status: 'New', createdAt: new Date().toISOString() };
     inMemoryEnquiries.unshift(fallback);
+    sendEnquiryEmail(fallback).catch((emailErr) =>
+      console.error('[Brevo] Enquiry email failed:', emailErr.message)
+    );
     return res.status(201).json(new ApiResponse(201, fallback, 'Enquiry submitted successfully'));
   }
 });
